@@ -27,9 +27,18 @@ declare global {
   }
 }
 
+const ENQUIRY_TYPES = ["Leadership & Capability", "Executive Search", "Other"] as const;
+
+function resolveEnquiryType(raw: string | null): (typeof ENQUIRY_TYPES)[number] | "" {
+  if (raw === "leadership-capability") return "Leadership & Capability";
+  if (raw === "executive-search") return "Executive Search";
+  return "";
+}
+
 export function LearnConversationForm() {
   const searchParams = useSearchParams();
   const formState = searchParams.get("form") ?? undefined;
+  const preselectedEnquiry = resolveEnquiryType(searchParams.get("enquiry"));
   // Lazy initializer (not an effect) so reading sessionStorage doesn't count
   // as a setState-in-effect — it only ever matters on this first render,
   // right after the redirect back from /api/submissions.
@@ -153,6 +162,19 @@ export function LearnConversationForm() {
         <label>
           Organisation
           <input name="company" autoComplete="organization" required />
+        </label>
+        <label>
+          Enquiry type
+          <select name="enquiryType" required defaultValue={preselectedEnquiry}>
+            <option value="" disabled>
+              Select one
+            </option>
+            {ENQUIRY_TYPES.map((type) => (
+              <option key={type} value={type}>
+                {type}
+              </option>
+            ))}
+          </select>
         </label>
         <label>
           What is the business problem you want solved?

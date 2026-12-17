@@ -20,13 +20,18 @@ import { ScrollReveal } from "@/components/scroll-reveal";
 import { HashNav } from "@/components/hash-nav";
 import { LinkedinIcon } from "@/components/social-icons";
 import { VideoTestimonial } from "@/components/video-testimonial";
-import { LocalInsightsNote } from "@/components/local-insights-note";
+import { pageMetadata } from "@/lib/seo";
+import { siteOrigins, GROUP_PHONE, FOUNDER_WORDING, FOUNDER_LINKEDIN } from "@/lib/brands";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  brand: "remote",
+  path: "/",
   title: "LigerRemote | Build a career the world can hire",
   description:
     "Practical remote-work training, supervised experience, and a credible pathway into global opportunities for African professionals.",
-};
+});
+
+export const APPLY_CTA = "Apply for the next cohort, starting 18 January 2027";
 
 const programme = [
   {
@@ -108,16 +113,11 @@ export default function RemoteHomePage() {
         nav={[
           { label: "The accelerator", href: "#programme" },
           { label: "Graduate stories", href: "#stories" },
-          { label: "For sponsors", href: "#sponsors" },
+          { label: "For sponsors", href: "/remote/sponsor" },
           { label: "FAQs", href: "#faqs" },
         ]}
-        cta={{ label: "Apply now", href: "#apply" }}
-        announcement={
-          <span>
-            Next cohort · Limited places
-            <Link href="#apply">Join the waitlist</Link>
-          </span>
-        }
+        cta={{ label: APPLY_CTA, href: "#apply" }}
+        announcement={<span>Next cohort · Limited places</span>}
       />
 
       <main id="main-content">
@@ -132,9 +132,7 @@ export default function RemoteHomePage() {
             />
           </div>
           <div className="remote-hero__copy reveal">
-            <p className="hero-chip">
-              Series No. 01 · Built for African professionals
-            </p>
+            <p className="hero-chip">Built for African professionals</p>
             <h1>
               Turn what you know
               <br />
@@ -150,10 +148,20 @@ export default function RemoteHomePage() {
           </div>
         </section>
 
+        <p className="remote-proof-strip">
+          {[
+            "Cohorts running since January 2025",
+            "Participants from 10 African countries",
+            "Graduates working with UK and US clients",
+          ].map((item) => (
+            <span key={item}>{item}</span>
+          ))}
+        </p>
+
         <div className="caption-bar ink-field ink-field--1 remote-hero__caption">
           <p className="caption-bar__imperative">Go Remote. Go Beyond.</p>
           <Link href="#apply" className="poster-button poster-button--warm">
-            Apply for the next cohort
+            {APPLY_CTA}
             <ArrowRight size={17} aria-hidden="true" />
           </Link>
         </div>
@@ -192,12 +200,41 @@ export default function RemoteHomePage() {
                 Pay · Paystack
               </a>
             </div>
+            <p className="remote-facts__pay-note">
+              $60, one-time, non-refundable. Covers the full 4-week
+              accelerator. You&rsquo;ll receive a receipt by email.
+            </p>
           </div>
+        </section>
+
+        <section className="remote-after-pay">
+          <p className="series-label">What happens after you pay</p>
+          <h2 className="poster-display">From payment to placement.</h2>
+          <div className="remote-after-pay__list">
+            {[
+              "Application",
+              "Accelerator",
+              "Assessment",
+              "Internship selection",
+              "Talent network",
+              "Placement opportunities",
+            ].map((step, index) => (
+              <div key={step}>
+                <span>{index + 1}</span>
+                <p>{step}</p>
+              </div>
+            ))}
+          </div>
+          <p className="remote-after-pay__note">
+            You&rsquo;ll get a confirmation email and onboarding details
+            within 48 hours. Joining the talent network is not the same as
+            securing a placement—a role is not guaranteed.
+          </p>
         </section>
 
         <section className="remote-fit" id="fit">
           <div>
-            <p className="series-label">No. 01 · Is this you</p>
+            <p className="series-label">Is this you</p>
             <h2 className="poster-display remote-fit__h2">
               You have ability. What you need is a credible bridge.
             </h2>
@@ -224,7 +261,7 @@ export default function RemoteHomePage() {
         <section className="remote-programme ink-field ink-field--1" id="programme">
           <div className="remote-programme__intro">
             <div>
-              <p className="series-label">No. 02 · How the pathway works</p>
+              <p className="series-label">How the pathway works</p>
               <h2 className="poster-display">From potential to proof.</h2>
             </div>
             <p>
@@ -297,7 +334,7 @@ export default function RemoteHomePage() {
           </div>
           <div className="remote-programme__cta">
             <Link href="#apply" className="poster-button poster-button--warm">
-              Apply for the next cohort
+              {APPLY_CTA}
               <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>
@@ -306,7 +343,7 @@ export default function RemoteHomePage() {
         <section className="remote-stories" id="stories">
           <div className="remote-stories__heading">
             <div>
-              <p className="series-label">No. 03 · Graduate stories</p>
+              <p className="series-label">Graduate stories</p>
               <h2 className="poster-display">
                 Confidence, backed by capability.
               </h2>
@@ -379,36 +416,9 @@ export default function RemoteHomePage() {
           </div>
         </section>
 
-        <section className="remote-clients">
-          <p className="remote-clients__heading">More from our clients</p>
-          <p className="remote-clients__context">
-            Hear from the businesses our graduates now work for.
-          </p>
-          <LocalInsightsNote className="remote-clients__card" />
-        </section>
-
-        <section className="remote-sponsor ink-field ink-field--3" id="sponsors">
-          <div>
-            <p className="series-label">For employers and institutions</p>
-            <h2 className="poster-display">
-              Sponsor the next wave of global talent.
-            </h2>
-          </div>
-          <div>
-            <p>
-              Fund cohort places, create meaningful workforce impact, and get a
-              clear view of the outcomes your sponsorship makes possible.
-            </p>
-            <Link href="/remote/sponsor" className="poster-button poster-button--stock">
-              Request the sponsor pack
-              <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-          </div>
-        </section>
-
         <section className="remote-apply" id="apply">
           <div className="remote-apply__intro">
-            <p className="series-label">No. 04 · Start here</p>
+            <p className="series-label">Start here</p>
             <h2 className="poster-display">Your next chapter could be remote.</h2>
             <p>
               Tell us a little about yourself. We will send the full application
@@ -426,7 +436,7 @@ export default function RemoteHomePage() {
 
         <section className="remote-faq" id="faqs">
           <div>
-            <p className="series-label">No. 05 · Good questions</p>
+            <p className="series-label">Good questions</p>
             <h2 className="poster-display">Before you apply.</h2>
           </div>
           <div className="poster-faq">
@@ -438,7 +448,8 @@ export default function RemoteHomePage() {
               <p>
                 Yes — a one-time $60 fee applies to join the accelerator, and
                 it is non-refundable. There is no cost beyond this to
-                complete the programme.
+                complete the programme. You&rsquo;ll receive a receipt by
+                email.
               </p>
               <div className="remote-faq__pay">
                 <a
@@ -463,12 +474,24 @@ export default function RemoteHomePage() {
             </details>
             {[
               {
+                q: "What's the weekly time commitment?",
+                a: "24 hours in total: three 2-hour sessions a week for 4 weeks (about 6 hours a week). Sessions are designed to fit around a full-time job or studies.",
+              },
+              {
                 q: "Do I need previous remote-work experience?",
                 a: "No. The accelerator is designed to turn your existing professional ability into remote-ready proof.",
               },
               {
                 q: "Is this only for virtual assistants?",
                 a: "The foundation is remote work readiness. Available pathways and role specialisms vary by cohort.",
+              },
+              {
+                q: "Is the internship paid?",
+                a: "No. The internship is unpaid, supervised practical experience on real tasks. It is a learning placement, not employment, and it lets you show the competence employers look for.",
+              },
+              {
+                q: "What if I'm not selected for the internship?",
+                a: "You stay in our talent pool. You can take up further development opportunities with us and apply for roles in the pool that match your skills as they become available.",
               },
               {
                 q: "Does completing the programme guarantee a role?",
@@ -487,12 +510,25 @@ export default function RemoteHomePage() {
         </section>
       </main>
 
+      <p className="remote-founder">
+        Founded by {FOUNDER_WORDING}.{" "}
+        <a href={FOUNDER_LINKEDIN} target="_blank" rel="noreferrer">
+          Connect on LinkedIn
+        </a>
+      </p>
+
       <SiteFooter
         brand="remote"
         statement="The talent was always here. We built the pathway."
         email="support@ligerremote.com"
-        termsHref="/privacy#terms"
-        privacyHref="/privacy"
+        phone={GROUP_PHONE}
+        termsHref="/remote/terms"
+        privacyHref="/remote/privacy"
+        legalLine="LigerRemote Limited, RC 8936489."
+        extraLinks={[
+          { label: "Sponsor a cohort", href: "/remote/sponsor" },
+          { label: "Hiring? Visit LigerForce", href: siteOrigins.force },
+        ]}
       />
     </div>
   );

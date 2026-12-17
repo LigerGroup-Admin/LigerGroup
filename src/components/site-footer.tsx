@@ -25,6 +25,9 @@ type SiteFooterProps = {
   light?: boolean;
   termsHref?: string;
   privacyHref?: string;
+  phone?: string;
+  legalLine?: React.ReactNode;
+  extraLinks?: { label: string; href: string }[];
 };
 
 export function SiteFooter({
@@ -33,6 +36,9 @@ export function SiteFooter({
   email,
   termsHref,
   privacyHref,
+  phone,
+  legalLine,
+  extraLinks,
 }: SiteFooterProps) {
   // Brands without their own dedicated Terms/Privacy page link to the
   // shared group-level page instead.
@@ -47,10 +53,18 @@ export function SiteFooter({
         <BrandMark brand={brand} />
         <div>
           <p className="site-footer__statement">{statement}</p>
-          <a href={`mailto:${email}`} className="site-footer__email">
-            {email}
-            <ArrowUpRight size={18} aria-hidden="true" />
-          </a>
+          {legalLine ? <p className="site-footer__legal">{legalLine}</p> : null}
+          <div className="site-footer__contact">
+            <a href={`mailto:${email}`} className="site-footer__email">
+              {email}
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+            {phone ? (
+              <a href={`tel:${phone.replace(/\s+/g, "")}`} className="site-footer__phone">
+                {phone}
+              </a>
+            ) : null}
+          </div>
           {socialLinks.length > 0 ? (
             <div className="site-footer__social">
               {socialLinks.map((item) => {
@@ -99,6 +113,17 @@ export function SiteFooter({
       <div className="site-footer__bottom">
         <span>© {new Date().getFullYear()} Liger Group</span>
         <div>
+          {extraLinks?.map((item) =>
+            item.href.startsWith("http") ? (
+              <a key={item.label} href={item.href}>
+                {item.label}
+              </a>
+            ) : (
+              <Link key={item.label} href={item.href}>
+                {item.label}
+              </Link>
+            ),
+          )}
           <Link href={resolvedPrivacyHref}>Privacy</Link>
           <Link href={resolvedTermsHref}>Terms</Link>
           {/* Absolute URL: on branded domains (e.g. ligerlearn.org) the proxy

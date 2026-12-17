@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  brand: "group",
+  path: "/privacy",
   title: "Privacy Policy & Terms | Liger Group",
   description:
     "How the Liger Group collects, uses, and protects personal data submitted through LigerForce and LigerRemote, and the terms governing use of our sites.",
-};
+});
 
 const privacySections = [
   {

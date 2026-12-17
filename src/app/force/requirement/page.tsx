@@ -5,12 +5,16 @@ import { ArrowLeft, Clock3 } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
 import { RequirementForm } from "@/components/requirement-form";
 import { SiteFooter } from "@/components/site-footer";
+import { pageMetadata } from "@/lib/seo";
+import { GROUP_PHONE } from "@/lib/brands";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  brand: "force",
+  path: "/requirement",
   title: "Submit a requirement | LigerForce",
   description:
     "Tell LigerForce what role or support you need and receive a response within one business day.",
-};
+});
 
 export default function RequirementPage() {
   return (
@@ -40,8 +44,9 @@ export default function RequirementPage() {
       </section>
       <SiteFooter
         brand="force"
-        statement="Remote talent should create capacity—not complexity."
+        statement="LigerForce is a Liger Group business."
         email="hello@ligerforce.com"
+        phone={GROUP_PHONE}
       />
     </main>
   );

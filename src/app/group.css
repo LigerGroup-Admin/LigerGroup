@@ -293,6 +293,37 @@
 }
 
 /* Backed by the group — condensed trust strip near the bottom */
+/* How our businesses work together */
+.group-together {
+  padding: clamp(3rem, 6vw, 5rem) 4vw;
+}
+
+.group-together__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.group-together__list p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.group-founder {
+  margin: 0;
+  padding: 1.25rem 4vw;
+  border-top: 2px solid color-mix(in srgb, var(--ink-deep) 20%, transparent);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.group-founder a {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
 .group-trust {
   padding: clamp(2rem, 4vw, 3rem) 4vw;
   border-top: 2px solid color-mix(in srgb, var(--ink-deep) 20%, transparent);
@@ -395,15 +426,15 @@
   .group-poster__scene {
     height: 13rem;
   }
+
+  .group-together__list {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 600px) {
   .group-nav {
     min-height: 4.75rem;
-  }
-
-  .group-nav__meta span:first-child {
-    display: none;
   }
 
   /* Content now sizes to its own height instead of being stretched and

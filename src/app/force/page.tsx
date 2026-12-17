@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
   Check,
+  ChevronDown,
   Clock3,
   FileSignature,
   Globe,
@@ -19,12 +19,16 @@ import { HashNav } from "@/components/hash-nav";
 import { ForceBookingForm } from "@/components/force-booking-form";
 import { LocalInsightsNote } from "@/components/local-insights-note";
 import { CALENDLY_URL } from "@/lib/calendly";
+import { pageMetadata } from "@/lib/seo";
+import { FOUNDER_WORDING, FOUNDER_LINKEDIN, GROUP_PHONE } from "@/lib/brands";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  brand: "force",
+  path: "/",
   title: "LigerForce | Managed remote talent",
   description:
-    "Vetted remote professionals with structured onboarding, performance support, and one accountable partner.",
-};
+    "Vetted remote professionals with structured onboarding, performance support, and one accountable partner. From $1,500/month per seat, no recruitment fees.",
+});
 
 const steps = [
   {
@@ -44,12 +48,50 @@ const steps = [
   },
 ];
 
+const vettingSteps = [
+  {
+    number: "01",
+    title: "Application and assessment",
+    body: "Candidates are screened against role-specific criteria before they enter the pipeline.",
+  },
+  {
+    number: "02",
+    title: "4-week remote-work accelerator",
+    body: "Communication, digital workflow, and client-readiness training built for distributed teams.",
+  },
+  {
+    number: "03",
+    title: "Supervised internship on real tasks",
+    body: "Candidates deliver real work under supervision—not a classroom simulation.",
+  },
+  {
+    number: "04",
+    title: "ID, references, NDA and IP assignment",
+    body: "ID and reference checks, plus a signed NDA and IP assignment, before day one.",
+  },
+];
+
+const faqs = [
+  {
+    q: "What does it cost?",
+    a: "From $1,500/month per full-time seat, structured by role and scope. No recruitment fees.",
+  },
+  {
+    q: "What time zones do you cover?",
+    a: "UK hours fully, US hours on a scheduled overlap. We'll confirm the detail on the call.",
+  },
+  {
+    q: "What happens if it isn't working out?",
+    a: "We address performance first. If needed, we replace the team member at no extra cost.",
+  },
+];
+
 const roles = [
   {
     slug: "va",
     title: "Virtual Assistant (VA)",
     description:
-      "Inbox, calendar, travel, and admin management—freeing up your highest-value hours.",
+      "Trained to work with AI tools—drafting, research, and scheduling—and to handle what AI can't: judgement, follow-through, and client communication.",
   },
   {
     slug: "sdr",
@@ -124,9 +166,9 @@ export default function ForceHomePage() {
         brand="force"
         nav={[
           { label: "Roles", href: "#roles" },
-          { label: "How it works", href: "#how" },
+          { label: "How we vet", href: "#vetting" },
           { label: "Why managed", href: "#managed" },
-          { label: "Client note", href: "#client-note" },
+          { label: "What clients say", href: "#client-note" },
         ]}
         cta={{ label: "Book a 30-minute call", href: CALENDLY_URL }}
       />
@@ -134,27 +176,11 @@ export default function ForceHomePage() {
       <main id="main-content">
         <section className="force-hero poster-sheet" aria-label="LigerForce">
           <div className="force-hero__scene">
-            <Image
-              className="force-hero__scene-img--desktop"
-              src="/images/force/hero.jpg"
-              alt="Two business leaders shaking hands over a deal"
-              fill
-              priority
-              sizes="100vw"
-            />
-            <Image
-              className="force-hero__scene-img--mobile"
-              src="/images/force/hero-mobile.jpg"
-              alt="Two business leaders shaking hands over a deal"
-              fill
-              priority
-              sizes="100vw"
-            />
+            {/* TODO(owner): real team or VA photo */}
+            <div className="force-hero__scene-placeholder" aria-hidden="true" />
           </div>
           <div className="force-hero__copy reveal">
-            <p className="hero-chip">
-              Series No. 02 · Remote talent without the uncertainty
-            </p>
+            <p className="hero-chip">Remote talent without the uncertainty</p>
             <h1>
               Managed.
               <br />
@@ -162,6 +188,14 @@ export default function ForceHomePage() {
               <br />
               Accountable.
             </h1>
+            <Link href={CALENDLY_URL} className="poster-button force-hero__cta">
+              Book a 30-minute call
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <p className="force-hero__intro">
+              From $1,500/month per full-time seat. No recruitment fees.
+              Replacement included.
+            </p>
           </div>
         </section>
 
@@ -170,6 +204,24 @@ export default function ForceHomePage() {
             Add capacity. Not complexity.
           </p>
         </div>
+
+        <section className="force-pilot-teaser" aria-label="AI-SDR pilot">
+          <p className="force-pilot-teaser__kicker">
+            Now booking: Managed AI-SDR pilot.
+          </p>
+          <h2 className="poster-display">
+            AI does the volume, a named operator owns the results.
+          </h2>
+          <p className="force-pilot-teaser__detail">60 days, no long contract.</p>
+          <p className="force-pilot-teaser__compare">
+            A managed seat is a person working for you. The AI-SDR pilot is a
+            sales outcome run for you.
+          </p>
+          <Link href="/force/ai-sdr-pilot" className="poster-button poster-button--outline">
+            See the AI-SDR pilot
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </section>
 
         <section className="force-roles" id="roles">
           <p className="series-label">Roles we place</p>
@@ -209,7 +261,7 @@ export default function ForceHomePage() {
         </section>
 
         <section className="force-how" id="how">
-          <p className="series-label">No. 01 · A clearer way to hire remotely</p>
+          <p className="series-label">A clearer way to hire remotely</p>
           <h2 className="poster-display">
             Not a marketplace. A managed relationship.
           </h2>
@@ -224,9 +276,29 @@ export default function ForceHomePage() {
           </div>
         </section>
 
+        <section className="force-vetting" id="vetting">
+          <p className="series-label">How we vet</p>
+          <h2 className="poster-display">
+            Every placement earns its way through four checkpoints.
+          </h2>
+          <div className="force-how__steps">
+            {vettingSteps.map((step) => (
+              <article key={step.number}>
+                <span>{step.number}</span>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </article>
+            ))}
+          </div>
+          <p className="force-vetting__note">
+            Not every graduate is deployed. Selection is based on demonstrated
+            competence.
+          </p>
+        </section>
+
         <section className="force-managed ink-field ink-field--1" id="managed">
           <div className="force-managed__statement">
-            <p className="series-label">No. 02 · We know what you are thinking</p>
+            <p className="series-label">We know what you are thinking</p>
             <h2>
               “I have tried a remote freelancer before. It created more work,
               not less.”
@@ -236,9 +308,8 @@ export default function ForceHomePage() {
             <div>
               <span>01</span>
               <p>
-                <strong>Quality is observed, not claimed.</strong> Talent is
-                trained, assessed, and tested in real working conditions before
-                a match is made.
+                Talent is trained, assessed, and tested in real working
+                conditions before a match is made.
               </p>
             </div>
             <div>
@@ -260,10 +331,9 @@ export default function ForceHomePage() {
         </section>
 
         <section className="force-note" id="client-note">
-          <p className="force-note__eyebrow">No. 03 · Client note / Local Insights</p>
+          <p className="force-note__eyebrow">What clients say</p>
           <h2 className="poster-display force-note__heading">
-            Dependable delivery capacity, without building another hiring
-            function.
+            A managed relationship, without building another hiring function.
           </h2>
           <p className="force-note__lede">
             A real client relationship, in their own words.
@@ -306,14 +376,25 @@ export default function ForceHomePage() {
           </div>
         </section>
 
-        <p className="force-price-note">
-          Pricing is structured by role and engagement scope—we’ll walk you
-          through it on a 30-minute call, no obligation.
-        </p>
+        <section className="force-faq" id="faqs">
+          <p className="series-label">Good questions</p>
+          <h2 className="poster-display">Before you book the call.</h2>
+          <div className="poster-faq">
+            {faqs.map((item) => (
+              <details key={item.q}>
+                <summary>
+                  {item.q}
+                  <ChevronDown size={18} aria-hidden="true" />
+                </summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
 
         <section className="force-book" id="book">
           <div className="force-book__intro">
-            <p className="series-label">No. 04 · One useful conversation</p>
+            <p className="series-label">One useful conversation</p>
             <h2 className="poster-display">Tell us where work is getting stuck.</h2>
             <p>
               In 30 minutes we will establish whether the LigerForce model fits
@@ -340,12 +421,37 @@ export default function ForceHomePage() {
             <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </section>
+
+        <section className="force-founder" aria-label="Who you're working with">
+          <p className="series-label">Who you&rsquo;re working with</p>
+          <div className="force-founder__grid">
+            <div className="force-founder__photo">
+              {/* TODO(owner): founder photo */}
+              <div className="force-founder__photo-placeholder" aria-hidden="true" />
+            </div>
+            <div>
+              <h2 className="poster-display">{FOUNDER_WORDING}</h2>
+              <a
+                className="text-link"
+                href={FOUNDER_LINKEDIN}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Connect on LinkedIn
+                <ArrowRight size={15} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </section>
       </main>
 
+      {/* No registration number or legal entity name shown below:
+          TODO(owner): add UK company name and number once LigerForce is registered */}
       <SiteFooter
         brand="force"
-        statement="Remote talent should create capacity—not complexity."
+        statement="LigerForce is a Liger Group business."
         email="hello@ligerforce.com"
+        phone={GROUP_PHONE}
       />
     </div>
   );
