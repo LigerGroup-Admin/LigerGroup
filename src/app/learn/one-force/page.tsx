@@ -8,12 +8,16 @@ import { ScrollReveal } from "@/components/scroll-reveal";
 import { HashNav } from "@/components/hash-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { LIGERLEARN_CALENDLY_URL } from "@/lib/calendly";
+import { pageMetadata } from "@/lib/seo";
+import { GROUP_PHONE } from "@/lib/brands";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  brand: "learn",
+  path: "/one-force",
   title: "One Force | Post-merger workforce integration",
   description:
     "A focused diagnostic and leadership intervention for business leaders navigating the human reality of an acquisition, merger, or takeover.",
-};
+});
 
 export default function OneForcePage() {
   return (
@@ -150,6 +154,7 @@ export default function OneForcePage() {
         brand="learn"
         statement="Serious capability work begins with a serious business question."
         email="support@ligerlearn.org"
+        phone={GROUP_PHONE}
       />
     </main>
   );

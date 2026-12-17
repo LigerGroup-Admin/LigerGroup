@@ -44,14 +44,15 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
   ),
   title: {
-    default: "Liger Group — Potential, made possible",
+    default: "Liger Group — Talent, capability and performance",
     template: "%s — Liger Group",
   },
   description:
     "Liger Group builds talent, deploys capability, and transforms organisational performance across Africa and global markets.",
   openGraph: {
     title: "Liger Group",
-    description: "Potential, made possible.",
+    description:
+      "Liger Group builds talent, deploys capability, and transforms organisational performance across Africa and global markets.",
     type: "website",
   },
 };

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -5,7 +6,8 @@ import { BrandMark } from "@/components/brand-mark";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { HashNav } from "@/components/hash-nav";
 import { ClientTrust } from "@/components/client-trust";
-import { socialLinksByBrand } from "@/lib/brands";
+import { socialLinksByBrand, FOUNDER_WORDING, FOUNDER_LINKEDIN, GROUP_PHONE } from "@/lib/brands";
+import { pageMetadata } from "@/lib/seo";
 import {
   FacebookIcon,
   InstagramIcon,
@@ -13,6 +15,14 @@ import {
   TelegramIcon,
   XIcon,
 } from "@/components/social-icons";
+
+export const metadata: Metadata = pageMetadata({
+  brand: "group",
+  path: "/",
+  title: "Liger Group | Talent, capability and performance",
+  description:
+    "Liger Group builds organisational capability, develops global talent, and deploys that talent to deliver business performance for international clients.",
+});
 
 const socialIcons = {
   instagram: InstagramIcon,
@@ -27,7 +37,7 @@ const series = [
     key: "remote",
     name: "LigerRemote",
     path: "/remote",
-    series: "Series No. 01 — For African professionals",
+    series: "For African professionals",
     description:
       "Practical training, supervised experience, and a credible pathway into global remote work.",
     imperative: "Go remote",
@@ -43,9 +53,8 @@ const series = [
     key: "force",
     name: "LigerForce",
     path: "/force",
-    series: "Series No. 02 — For UK & US growth businesses",
-    description:
-      "Vetted, managed remote professionals without the hiring uncertainty or management overhead.",
+    series: "For UK & US growth businesses",
+    description: "Managed remote professionals and AI-SDR for UK & US businesses.",
     imperative: "Add capacity",
     heroImage: "/images/force/hero.jpg",
     heroAlt: "Two business leaders shaking hands over a deal",
@@ -59,9 +68,8 @@ const series = [
     key: "learn",
     name: "LigerLearn",
     path: "/learn",
-    series: "Series No. 03 — For leaders & organisations",
-    description:
-      "Corporate capability, leadership advisory, and executive search grounded in business outcomes.",
+    series: "For leaders & organisations",
+    description: "Leadership & capability programmes and executive search.",
     imperative: "Raise the standard",
     heroImage: "/images/learn/boardroom.jpg",
     heroAlt: "A leadership team celebrating a win together",
@@ -82,20 +90,19 @@ export default function GroupHomePage() {
         <nav className="group-nav" aria-label="Liger Group navigation">
           <BrandMark brand="group" framed />
           <div className="group-nav__meta">
-            <span>Lagos · Africa · Global</span>
-            <span>Est. Series of Three</span>
+            <span>Africa · Global</span>
           </div>
         </nav>
         <div className="group-hero__copy reveal">
-          <p className="hero-chip">The Liger Group series</p>
+          <p className="hero-chip">Liger Group</p>
           <h1>
             Human potential,
             <br />
-            made possible.
+            put to work.
           </h1>
           <p className="group-hero__intro">
-            We build talent, deploy capability, and strengthen the organisations
-            people make possible—from Africa to the world.
+            Building organisational capability. Developing global talent.
+            Delivering business performance.
           </p>
         </div>
         <div className="group-hero__badge" aria-hidden="true">
@@ -149,14 +156,39 @@ export default function GroupHomePage() {
           ))}
       </section>
 
+      <section className="group-together ink-field ink-field--2" aria-label="How our businesses work together">
+        <p className="series-label">How our businesses work together</p>
+        <div className="group-together__list">
+          <p>
+            <strong>LigerLearn</strong> builds organisational and leadership
+            capability.
+          </p>
+          <p>
+            <strong>LigerRemote</strong> develops talent and readiness.
+          </p>
+          <p>
+            <strong>LigerForce</strong> deploys and manages that talent for
+            international clients.
+          </p>
+        </div>
+      </section>
+
       <ClientTrust
-        label="Our leadership has supported and facilitated capability and leadership initiatives for organisations including:"
+        label="Our leadership's experience includes"
         className="group-trust"
       />
+
+      <p className="group-founder">
+        Founded by {FOUNDER_WORDING}.{" "}
+        <a href={FOUNDER_LINKEDIN} target="_blank" rel="noreferrer">
+          Connect on LinkedIn
+        </a>
+      </p>
 
       <footer className="group-bottom">
         <span>Liger Group · One system, three distinct businesses</span>
         <span>Talent · Deployment · Capability</span>
+        <span>{GROUP_PHONE}</span>
         <div className="group-bottom__social">
           {socialLinksByBrand.group.map((item) => {
             const Icon = socialIcons[item.icon];

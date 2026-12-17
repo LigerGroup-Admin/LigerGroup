@@ -364,13 +364,32 @@
   text-transform: uppercase;
 }
 
+.site-footer__legal {
+  margin: 0.75rem 0 0;
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+.site-footer__contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
 .site-footer__email {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  margin-top: 1.75rem;
   padding-bottom: 0.35rem;
   border-bottom: 3px solid var(--ink-2);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.site-footer__phone {
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -634,6 +653,81 @@
   margin: -0.4rem 0 1.6rem;
   font-size: 0.85rem;
   line-height: 1.7;
+}
+
+/* Comparison / pricing tables shared across brands. On narrow viewports the
+   table collapses to stacked label/value rows via data-label, rather than
+   forcing horizontal scroll on a 375px screen. */
+.poster-table-wrap {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  overflow-x: auto;
+}
+
+.poster-table {
+  width: 100%;
+  max-width: 64rem;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.poster-table th,
+.poster-table td {
+  padding: 0.9rem 1.1rem;
+  border: 2px solid var(--ink-deep);
+  text-align: left;
+  vertical-align: top;
+}
+
+.poster-table th {
+  background: var(--ink-deep);
+  color: var(--stock);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.poster-table tbody tr:nth-child(odd) {
+  background: color-mix(in srgb, var(--stock-deep) 35%, transparent);
+}
+
+@media (max-width: 640px) {
+  .poster-table thead {
+    display: none;
+  }
+
+  .poster-table,
+  .poster-table tbody,
+  .poster-table tr,
+  .poster-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .poster-table tr {
+    margin-bottom: 1rem;
+    border: 2px solid var(--ink-deep);
+  }
+
+  .poster-table td {
+    border: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink-deep) 25%, transparent);
+  }
+
+  .poster-table td:last-child {
+    border-bottom: none;
+  }
+
+  .poster-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--ink-2);
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
 }
 
 /* Duotone photo treatment */
