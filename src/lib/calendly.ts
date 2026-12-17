@@ -1,4 +1,4 @@
-export const CALENDLY_URL = "https://calendly.com/ligerremote-support/30min";
+export const CALENDLY_URL = "https://calendly.com/ligerforce/discovery-call";
 
 // LigerLearn's event type is separate from LigerForce's — read from env
 // rather than hardcoding, so it stays configurable per environment via
