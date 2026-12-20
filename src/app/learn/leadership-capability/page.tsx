@@ -7,6 +7,7 @@ import { ScrollReveal } from "@/components/scroll-reveal";
 import { HashNav } from "@/components/hash-nav";
 import { pageMetadata } from "@/lib/seo";
 import { GROUP_PHONE } from "@/lib/brands";
+import { YoutubeTestimonial } from "@/components/youtube-testimonial";
 
 export const metadata: Metadata = pageMetadata({
   brand: "learn",
@@ -44,11 +45,18 @@ const practices = [
   },
 ];
 
-// TODO(owner): no real participant video testimonials exist yet for this
-// page. Add { src, caption } entries here (unlisted YouTube or Vimeo URLs
-// only — never a hosted video file in this repo) once a real one exists;
-// the section below renders automatically as soon as this array is non-empty.
-const participantVideos: { src: string; caption: string }[] = [];
+// TODO(owner): waiting on the real YouTube video ID and a poster image that
+// actually shows the Coronation session (the founder headshot supplied
+// alongside the video request isn't appropriate as its poster). Add
+// { videoId, poster, posterAlt, caption } entries here — videoId is just the
+// youtube-nocookie.com ID, not a full URL — once both are in hand; the
+// section below renders automatically as soon as this array is non-empty.
+const participantVideos: {
+  videoId: string;
+  poster: string;
+  posterAlt: string;
+  caption: string;
+}[] = [];
 
 export default function LeadershipCapabilityPage() {
   return (
@@ -146,18 +154,7 @@ export default function LeadershipCapabilityPage() {
           <h2 className="poster-display">Hearing it from the room.</h2>
           <div className="learn-participant-videos__grid">
             {participantVideos.map((video) => (
-              <figure key={video.src}>
-                <div className="learn-participant-videos__embed">
-                  <iframe
-                    src={video.src}
-                    title={video.caption}
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
-                <figcaption>{video.caption}</figcaption>
-              </figure>
+              <YoutubeTestimonial key={video.videoId} {...video} />
             ))}
           </div>
         </section>
@@ -166,7 +163,7 @@ export default function LeadershipCapabilityPage() {
       <section className="learn-recent-work">
         <p className="series-label">Recent work</p>
         <p className="learn-recent-work__entry">
-          Coronation (leadership development programme)
+          Coronation Insurance Agency (sales leadership training)
         </p>
       </section>
 

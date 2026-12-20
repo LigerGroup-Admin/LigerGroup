@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -176,8 +177,22 @@ export default function ForceHomePage() {
       <main id="main-content">
         <section className="force-hero poster-sheet" aria-label="LigerForce">
           <div className="force-hero__scene">
-            {/* TODO(owner): real team or VA photo */}
-            <div className="force-hero__scene-placeholder" aria-hidden="true" />
+            <Image
+              className="force-hero__scene-img--desktop"
+              src="/images/force/headset-laptop.jpg"
+              alt="Headset resting on a laptop, ready for remote work"
+              fill
+              priority
+              sizes="100vw"
+            />
+            <Image
+              className="force-hero__scene-img--mobile"
+              src="/images/force/headset-laptop-mobile.jpg"
+              alt="Headset resting on a laptop, ready for remote work"
+              fill
+              priority
+              sizes="100vw"
+            />
           </div>
           <div className="force-hero__copy reveal">
             <p className="hero-chip">Remote talent without the uncertainty</p>
@@ -426,8 +441,12 @@ export default function ForceHomePage() {
           <p className="series-label">Who you&rsquo;re working with</p>
           <div className="force-founder__grid">
             <div className="force-founder__photo">
-              {/* TODO(owner): founder photo */}
-              <div className="force-founder__photo-placeholder" aria-hidden="true" />
+              <Image
+                src="/images/force/obafemi-oshinowo.jpg"
+                alt="Obafemi Oshinowo, Founder, LigerForce"
+                width={400}
+                height={400}
+              />
             </div>
             <div>
               <h2 className="poster-display">{FOUNDER_WORDING}</h2>
@@ -445,8 +464,8 @@ export default function ForceHomePage() {
         </section>
       </main>
 
-      {/* No registration number or legal entity name shown below:
-          TODO(owner): add UK company name and number once LigerForce is registered */}
+      {/* LigerForce has no UK entity yet, so the footer intentionally shows
+          no registration number or legal entity name. */}
       <SiteFooter
         brand="force"
         statement="LigerForce is a Liger Group business."
