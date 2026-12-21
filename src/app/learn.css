@@ -174,16 +174,43 @@
   font-size: clamp(1.3rem, 2.4vw, 2rem);
 }
 
+/* Hero overlay is navy, scoped to this element only — the rest of the
+   brand's purple/maroon ink tokens (--ink-deep, --ink-1) are unchanged, so
+   borders and other dark surfaces elsewhere on Learn pages stay as they
+   were. */
 .learn-hero__scene::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--ink-deep) 35%, transparent) 0%,
-    color-mix(in srgb, var(--ink-deep) 55%, transparent) 55%,
-    color-mix(in srgb, var(--ink-deep) 85%, transparent) 100%
+    color-mix(in srgb, #161422 35%, transparent) 0%,
+    color-mix(in srgb, #161422 55%, transparent) 55%,
+    color-mix(in srgb, #161422 85%, transparent) 100%
   );
+}
+
+/* Slow, one-time zoom on the hero photo — scale(1) to scale(1.05) over
+   ~20s, then it simply stays at 1.05 (no loop). Needs its own layer
+   (img, not the ::after overlay) since transforming .learn-hero__scene
+   itself would also scale the dark overlay and distort the gradient. */
+.learn-hero__scene--zoom img {
+  animation: learn-hero-zoom 20s ease-out 1 forwards;
+}
+
+@keyframes learn-hero-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .learn-hero__scene--zoom img {
+    animation: none;
+  }
 }
 
 .learn-hero__copy {
@@ -202,6 +229,39 @@
   text-shadow: 0.24rem 0.24rem 0 var(--ink-deep);
 }
 
+/* Thin maroon-tint underline beneath "business problem." that draws in
+   once on load, left to right. */
+.learn-hero__underline {
+  position: relative;
+  display: inline-block;
+}
+
+.learn-hero__underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.18em;
+  height: 0.09em;
+  width: 100%;
+  background: color-mix(in srgb, #660000 55%, transparent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: learn-hero-underline 0.8s ease-out 0.2s 1 forwards;
+}
+
+@keyframes learn-hero-underline {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .learn-hero__underline::after {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+
 .learn-hero__intro {
   max-width: 38rem;
   margin: 1.6rem 0 0;
@@ -210,8 +270,34 @@
   line-height: 1.7;
 }
 
+.learn-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.75rem;
+}
+
+.learn-hero__cta--solid {
+  background: var(--stock);
+  border-color: var(--stock);
+  color: #660000;
+}
+
 .learn-hero__caption {
   border-top: 3px solid var(--ink-deep);
+  background-color: #660000;
+}
+
+.learn-hero__caption .caption-bar__imperative {
+  color: var(--stock);
+}
+
+/* Explore-our-work CTA: white, maroon text (was the brass/gold warm
+   button) — the only place .poster-button--warm is used on LigerLearn. */
+.learn-root .poster-button--warm {
+  border-color: var(--stock);
+  background: var(--stock);
+  color: #660000;
 }
 
 /* Trust roll — organisations set like an engraved donor board */

@@ -57,7 +57,7 @@ export default function LearnHomePage() {
 
       <main id="main-content">
         <section className="learn-hero poster-sheet" aria-label="LigerLearn">
-          <div className="learn-hero__scene">
+          <div className="learn-hero__scene learn-hero__scene--zoom">
             <Image
               src="/images/learn/boardroom.jpg"
               alt="A leadership team celebrating a win together"
@@ -68,18 +68,28 @@ export default function LearnHomePage() {
           </div>
           <div className="learn-hero__copy reveal">
             <p className="hero-chip">
-              Corporate capability · Executive search
+              Corporate capability · Leadership advisory
             </p>
             <h1>
-              We start with your
+              We start with{" "}your
               <br />
-              business problem.
+              <span className="learn-hero__underline">business problem.</span>
             </h1>
             <p className="learn-hero__intro">
               LigerLearn works with organisations across Africa to build the
               leadership, commercial capability, and workforce alignment
               their strategy demands. The programme follows from the problem.
             </p>
+            <div className="learn-hero__ctas">
+              <Link href="/learn/leadership-capability" className="poster-button learn-hero__cta--solid">
+                Discuss a programme
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+              <Link href="/learn/executive-search" className="poster-button poster-button--outline">
+                Discuss a search
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </section>
 
