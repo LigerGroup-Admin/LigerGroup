@@ -21,7 +21,7 @@ import { HashNav } from "@/components/hash-nav";
 import { LinkedinIcon } from "@/components/social-icons";
 import { VideoTestimonial } from "@/components/video-testimonial";
 import { pageMetadata } from "@/lib/seo";
-import { siteOrigins, GROUP_PHONE, FOUNDER_WORDING, FOUNDER_LINKEDIN } from "@/lib/brands";
+import { siteOrigins, GROUP_PHONE } from "@/lib/brands";
 
 export const metadata: Metadata = pageMetadata({
   brand: "remote",
@@ -134,11 +134,11 @@ export default function RemoteHomePage() {
           <div className="remote-hero__copy reveal">
             <p className="hero-chip">Built for African professionals</p>
             <h1>
-              Turn what you know
+              <span className="remote-hero__phrase">Turn what you know into</span>
               <br />
-              into a career
-              <br />
-              that travels.
+              <span className="remote-hero__phrase remote-hero__phrase--accent">
+                a career that travels.
+              </span>
             </h1>
             <p className="remote-hero__intro">
               A practical accelerator, supervised work experience, and a
@@ -509,13 +509,6 @@ export default function RemoteHomePage() {
           </div>
         </section>
       </main>
-
-      <p className="remote-founder">
-        Founded by {FOUNDER_WORDING}.{" "}
-        <a href={FOUNDER_LINKEDIN} target="_blank" rel="noreferrer">
-          Connect on LinkedIn
-        </a>
-      </p>
 
       <SiteFooter
         brand="remote"

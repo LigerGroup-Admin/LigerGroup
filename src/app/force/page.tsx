@@ -21,7 +21,7 @@ import { ForceBookingForm } from "@/components/force-booking-form";
 import { LocalInsightsNote } from "@/components/local-insights-note";
 import { CALENDLY_URL } from "@/lib/calendly";
 import { pageMetadata } from "@/lib/seo";
-import { FOUNDER_WORDING, FOUNDER_LINKEDIN, GROUP_PHONE } from "@/lib/brands";
+import { FOUNDER_LINKEDIN, GROUP_PHONE } from "@/lib/brands";
 
 export const metadata: Metadata = pageMetadata({
   brand: "force",
@@ -196,12 +196,12 @@ export default function ForceHomePage() {
           </div>
           <div className="force-hero__copy reveal">
             <p className="hero-chip">Remote talent without the uncertainty</p>
-            <h1>
-              Managed.
+            <h1 className="force-hero__headline">
+              <span className="force-hero__word force-hero__word--1">Managed.</span>
               <br />
-              Vetted.
+              <span className="force-hero__word force-hero__word--2">Vetted.</span>
               <br />
-              Accountable.
+              <span className="force-hero__word force-hero__word--3">Accountable.</span>
             </h1>
             <Link href={CALENDLY_URL} className="poster-button force-hero__cta">
               Book a 30-minute call
@@ -449,7 +449,12 @@ export default function ForceHomePage() {
               />
             </div>
             <div>
-              <h2 className="poster-display">{FOUNDER_WORDING}</h2>
+              <h2 className="poster-display">Obafemi Oshinowo, Founder</h2>
+              <p className="force-founder__bio">
+                20+ years building and leading teams across HR, leadership
+                and organisational development (FCIPD, GPHR, ICF ACC). I
+                personally oversee every LigerForce placement.
+              </p>
               <a
                 className="text-link"
                 href={FOUNDER_LINKEDIN}

@@ -136,6 +136,54 @@
   text-shadow: 0.26rem 0.26rem 0 var(--ink-deep);
 }
 
+/* One-time sequential highlight, on page load only — each word flashes to
+   the accent colour in turn, and only the last one ("Accountable.") stays
+   lit. animation-fill-mode isn't needed on the first two: their keyframes
+   start and end at the same (unanimated) colour, so they simply settle
+   back once their animation finishes. */
+@keyframes force-hero-word-flash {
+  0%,
+  100% {
+    color: inherit;
+  }
+  50% {
+    color: var(--ink-2);
+  }
+}
+
+@keyframes force-hero-word-hold {
+  from {
+    color: inherit;
+  }
+  to {
+    color: var(--ink-2);
+  }
+}
+
+.force-hero__word--1 {
+  animation: force-hero-word-flash 0.6s ease-in-out 0s 1 both;
+}
+
+.force-hero__word--2 {
+  animation: force-hero-word-flash 0.6s ease-in-out 0.6s 1 both;
+}
+
+.force-hero__word--3 {
+  animation: force-hero-word-hold 0.6s ease-in-out 1.2s 1 forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .force-hero__word--1,
+  .force-hero__word--2 {
+    animation: none;
+  }
+
+  .force-hero__word--3 {
+    animation: none;
+    color: var(--ink-2);
+  }
+}
+
 .force-hero__intro {
   max-width: 35rem;
   margin: 1.6rem 0 0;
@@ -718,6 +766,13 @@
   margin: 0 0 1.25rem;
   font-size: clamp(1.4rem, 2.6vw, 2.1rem);
   text-transform: none;
+}
+
+.force-founder__bio {
+  max-width: 34rem;
+  margin: 0 0 1.5rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
 }
 
 /* AI-SDR pilot page */

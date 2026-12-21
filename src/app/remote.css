@@ -48,16 +48,37 @@
   object-fit: cover;
 }
 
+/* Strong navy behind the text on the left, fading to clear by roughly
+   two-thirds across so the photo's subject reads bright and natural on the
+   right. Mobile gets its own vertical wash instead (see below) since the
+   stacked layout no longer has a distinct "left text / right photo" split
+   to key the gradient off. */
 .remote-hero__scene::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--ink-deep) 35%, transparent) 0%,
-    color-mix(in srgb, var(--ink-deep) 55%, transparent) 55%,
-    color-mix(in srgb, var(--ink-deep) 85%, transparent) 100%
+    90deg,
+    color-mix(in srgb, var(--ink-deep) 88%, transparent) 0%,
+    color-mix(in srgb, var(--ink-deep) 70%, transparent) 28%,
+    color-mix(in srgb, var(--ink-deep) 30%, transparent) 50%,
+    transparent 68%
   );
+}
+
+@media (max-width: 640px) {
+  .remote-hero__scene::after {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--ink-deep) 45%, transparent) 0%,
+      color-mix(in srgb, var(--ink-deep) 65%, transparent) 55%,
+      color-mix(in srgb, var(--ink-deep) 88%, transparent) 100%
+    );
+  }
+}
+
+.remote-hero__phrase--accent {
+  color: var(--ink-2);
 }
 
 .remote-hero__copy {
@@ -1038,6 +1059,33 @@
 }
 
 @media (max-width: 640px) {
+  /* The proof strip between the hero and the caption bar (with the Apply
+     CTA) takes space the hero's min-height budget didn't originally
+     account for, so give some of it back here to keep that button
+     on-screen without scrolling on a typical phone viewport. */
+  .remote-hero {
+    min-height: 16rem;
+  }
+
+  /* The unconditional h1 size (floor 2.7rem) wraps each phrase onto two
+     lines at this width, which — combined with the proof strip this hero
+     didn't originally budget height for — was pushing the caption bar's
+     Apply button below the fold on common phone viewports. */
+  .remote-hero h1 {
+    font-size: clamp(1.9rem, 9.5vw, 2.6rem);
+  }
+
+  .remote-hero__intro {
+    margin-top: 0.9rem;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .remote-proof-strip {
+    padding: 0.5rem 4vw;
+    font-size: 0.62rem;
+  }
+
   .remote-facts {
     grid-template-columns: 1fr;
   }
