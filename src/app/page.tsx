@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, GraduationCap, Rocket, Users } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
@@ -31,6 +31,30 @@ const socialIcons = {
   facebook: FacebookIcon,
   telegram: TelegramIcon,
 };
+
+const workflow = [
+  {
+    key: "learn",
+    icon: GraduationCap,
+    name: "LigerLearn",
+    accent: "#902f2f",
+    body: "Builds organisational and leadership capability.",
+  },
+  {
+    key: "remote",
+    icon: Users,
+    name: "LigerRemote",
+    accent: "#467e6b",
+    body: "Develops talent and readiness.",
+  },
+  {
+    key: "force",
+    icon: Rocket,
+    name: "LigerForce",
+    accent: "#0097b2",
+    body: "Deploys and manages that talent for international clients.",
+  },
+] as const;
 
 const series = [
   {
@@ -158,18 +182,32 @@ export default function GroupHomePage() {
 
       <section className="group-together ink-field ink-field--2" aria-label="How our businesses work together">
         <p className="series-label">How our businesses work together</p>
-        <div className="group-together__list">
-          <p>
-            <strong>LigerLearn</strong> builds organisational and leadership
-            capability.
-          </p>
-          <p>
-            <strong>LigerRemote</strong> develops talent and readiness.
-          </p>
-          <p>
-            <strong>LigerForce</strong> deploys and manages that talent for
-            international clients.
-          </p>
+        <div className="group-together__flow">
+          {workflow.flatMap((step, index) => {
+            const card = (
+              <div
+                key={step.key}
+                className="group-together__card"
+                style={{ "--card-accent": step.accent } as React.CSSProperties}
+              >
+                <span className="group-together__icon">
+                  <step.icon size={34} aria-hidden="true" />
+                </span>
+                <h3>{step.name}</h3>
+                <p>{step.body}</p>
+              </div>
+            );
+            if (index === workflow.length - 1) return [card];
+            return [
+              card,
+              <ArrowRight
+                key={`${step.key}-arrow`}
+                className="group-together__arrow"
+                size={36}
+                aria-hidden="true"
+              />,
+            ];
+          })}
         </div>
       </section>
 

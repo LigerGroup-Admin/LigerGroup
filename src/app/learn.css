@@ -75,13 +75,14 @@
   margin-top: clamp(2rem, 4vw, 3rem);
 }
 
-/* Recordings are portrait (4:5) — fixed via aspect-ratio rather than the
-   16:9 assumption used elsewhere, and the grid column above is capped at
-   18rem so a 4:5 box never grows tall enough to dominate the page on a
-   wide desktop viewport. */
+/* Recordings are portrait (9:16, confirmed against the actual video via
+   YouTube's oEmbed response) — fixed via aspect-ratio rather than the 16:9
+   assumption used elsewhere, and the grid column above is capped at 18rem
+   so a tall 9:16 box never grows tall enough to dominate the page on a wide
+   desktop viewport. */
 .learn-participant-videos__embed {
   position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 9 / 16;
   max-width: 18rem;
   border: 3px solid var(--ink-deep);
   overflow: hidden;
@@ -669,7 +670,7 @@
 .learn-conversation {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  align-items: end;
+  align-items: start;
   gap: 5vw;
   padding: clamp(4.5rem, 8vw, 8rem) 4vw;
 }

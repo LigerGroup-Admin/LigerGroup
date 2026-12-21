@@ -45,18 +45,19 @@ const practices = [
   },
 ];
 
-// TODO(owner): waiting on the real YouTube video ID and a poster image that
-// actually shows the Coronation session (the founder headshot supplied
-// alongside the video request isn't appropriate as its poster). Add
-// { videoId, poster, posterAlt, caption } entries here — videoId is just the
-// youtube-nocookie.com ID, not a full URL — once both are in hand; the
-// section below renders automatically as soon as this array is non-empty.
 const participantVideos: {
   videoId: string;
   poster: string;
   posterAlt: string;
   caption: string;
-}[] = [];
+}[] = [
+  {
+    videoId: "Di3mF5LffIU",
+    poster: "/images/learn/coronation-training-poster.jpg",
+    posterAlt: "Coronation Insurance Agency Sales Leadership Training",
+    caption: "Participants, Coronation Insurance Agency Sales Leadership Training",
+  },
+];
 
 export default function LeadershipCapabilityPage() {
   return (
