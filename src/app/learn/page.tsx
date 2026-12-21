@@ -9,43 +9,33 @@ import { ScrollReveal } from "@/components/scroll-reveal";
 import { HashNav } from "@/components/hash-nav";
 import { ClientTrust } from "@/components/client-trust";
 import { LearnConversationForm } from "@/components/learn-conversation-form";
+import { pageMetadata } from "@/lib/seo";
+import { FOUNDER_NAME, FOUNDER_CREDENTIALS, FOUNDER_LINKEDIN, GROUP_PHONE } from "@/lib/brands";
 
-export const metadata: Metadata = {
-  title: "LigerLearn | Corporate capability and leadership advisory",
+export const metadata: Metadata = pageMetadata({
+  brand: "learn",
+  path: "/",
+  title: "LigerLearn | Corporate capability and executive search",
   description:
-    "Corporate capability, leadership advisory, executive coaching, and workforce transformation grounded in measurable business outcomes.",
-};
+    "Leadership and capability programmes and retained executive search, grounded in measurable business outcomes.",
+});
 
-const practices = [
+const serviceLines = [
   {
-    number: "01",
-    title: "Leadership development",
-    body: "Build leaders who can translate strategy into behaviour, accountability, and performance.",
+    key: "leadership-capability",
+    title: "Leadership & Capability",
+    audience: "For HR, L&D and business leaders",
+    body: "Programmes built around a diagnosed business problem and measured against business outcomes.",
+    cta: "Discuss a programme",
+    href: "/learn/leadership-capability",
   },
   {
-    number: "02",
-    title: "Sales academies",
-    body: "Strengthen commercial capability around the real decisions and conversations that drive revenue.",
-  },
-  {
-    number: "03",
-    title: "Customer experience",
-    body: "Align service behaviours, leadership routines, and operating standards around customer value.",
-  },
-  {
-    number: "04",
-    title: "Strategy & culture",
-    body: "Turn stated values and transformation priorities into the way teams actually work.",
-  },
-  {
-    number: "05",
-    title: "Executive coaching",
-    body: "Confidential, context-aware support for leaders navigating complexity, transition, and growth.",
-  },
-  {
-    number: "06",
-    title: "Executive search",
-    body: "Find senior talent with the judgement, sector fluency, and leadership range the mandate requires.",
+    key: "executive-search",
+    title: "Executive Search",
+    audience: "For boards, CEOs and founders",
+    body: "Confidential, retained search for senior and critical roles.",
+    cta: "Discuss a search",
+    href: "/learn/executive-search",
   },
 ];
 
@@ -57,45 +47,54 @@ export default function LearnHomePage() {
       <SiteHeader
         brand="learn"
         nav={[
-          { label: "What we solve", href: "#work" },
-          { label: "How we work", href: "#approach" },
-          { label: "One Force", href: "/learn/one-force" },
-          { label: "Leadership", href: "#leadership" },
+          { label: "Leadership & Capability", href: "/learn/leadership-capability" },
+          { label: "Executive Search", href: "/learn/executive-search" },
+          { label: "Our approach", href: "/learn/leadership-capability#approach" },
+          { label: "Contact", href: "#conversation" },
         ]}
         cta={{ label: "Start a conversation", href: "#conversation" }}
       />
 
       <main id="main-content">
         <section className="learn-hero poster-sheet" aria-label="LigerLearn">
-          <div className="learn-hero__scene">
+          <div className="learn-hero__scene learn-hero__scene--zoom">
             <Image
-              src="/images/learn/boardroom.jpg"
-              alt="A leadership team celebrating a win together"
+              src="/images/learn/coronation-group.webp"
+              alt="Obafemi Oshinowo with participants at the Coronation Insurance Agency Sales Leadership Training"
               fill
               priority
               sizes="100vw"
+              className="learn-hero__scene-img"
             />
           </div>
           <div className="learn-hero__copy reveal">
             <p className="hero-chip">
-              Series No. 03 · Corporate capability · Leadership advisory
+              Corporate capability · Leadership advisory
             </p>
             <h1>
-              We start with your
+              We start with{" "}your
               <br />
-              business problem.
+              <span className="learn-hero__underline">business problem.</span>
             </h1>
             <p className="learn-hero__intro">
-              LigerLearn works with organisations across Africa to build the
-              leadership, commercial capability, and workforce alignment
-              their strategy demands. The programme follows from the problem.
+              Leadership, commercial capability and workforce alignment.
             </p>
+            <div className="learn-hero__ctas">
+              <Link href="/learn/leadership-capability" className="poster-button learn-hero__cta--solid">
+                Discuss a programme
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+              <Link href="/learn/executive-search" className="poster-button poster-button--outline">
+                Discuss a search
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </section>
 
         <div className="caption-bar ink-field ink-field--1 learn-hero__caption">
           <p className="caption-bar__imperative">
-            Performance before programmes.
+            <strong>Performance</strong> before programmes.
           </p>
           <Link href="#work" className="poster-button poster-button--warm">
             Explore our work
@@ -104,48 +103,9 @@ export default function LearnHomePage() {
         </div>
 
         <ClientTrust
-          label="Our leadership has supported and facilitated capability and leadership initiatives for organisations including:"
+          label="Our leadership's experience includes"
           className="learn-trust"
         />
-
-        <section className="learn-testimonial" aria-label="Client testimonial">
-          <p className="learn-testimonial__eyebrow">Executive search</p>
-          <div className="learn-testimonial__card">
-            <div className="learn-testimonial__logo-tile">
-              <Image
-                src="/images/learn/iomi-water-logo.png"
-                alt="IOMI Water"
-                width={160}
-                height={40}
-              />
-            </div>
-            <div className="learn-testimonial__body">
-              <span className="learn-testimonial__mark" aria-hidden="true">
-                “
-              </span>
-              <blockquote>
-                “You understood both what IOMI needs at this stage and the
-                significance of finding the right person to lead it. Your
-                guidance throughout the process gave us the clarity and
-                confidence to recognise that person. Thank you for being such
-                an important part of this defining appointment and of IOMI’s
-                unfolding story.”
-              </blockquote>
-              <figcaption>
-                <span>
-                  Yinka Ogunsulire &amp; Mosun Ogunbanjo
-                  <em>
-                    Founding Director &amp; Co-Founding Director, IOMI Water
-                    Company
-                  </em>
-                </span>
-              </figcaption>
-              <p className="learn-testimonial__mandate">
-                Executive search mandate LL-IOMI-MD-001 — MD search, completed.
-              </p>
-            </div>
-          </div>
-        </section>
 
         <section className="learn-position ink-field ink-field--2">
           <p className="series-label">The standard we hold</p>
@@ -160,73 +120,28 @@ export default function LearnHomePage() {
           </p>
         </section>
 
-        <section className="learn-practices" id="work">
-          <p className="series-label">No. 01 · What we solve</p>
+        <section className="learn-services" id="work">
+          <p className="series-label">Two ways we work with you</p>
           <h2 className="poster-display">
             Capability for consequential moments.
           </h2>
-          <div className="learn-practices__grid">
-            {practices.map((practice) => (
-              <article key={practice.number}>
-                <span>{practice.number}</span>
-                <h3>{practice.title}</h3>
-                <p>{practice.body}</p>
+          <div className="learn-services__grid">
+            {serviceLines.map((line) => (
+              <article key={line.key} className="learn-services__card">
+                <p className="learn-services__audience">{line.audience}</p>
+                <h3>{line.title}</h3>
+                <p>{line.body}</p>
+                <Link href={line.href} className="poster-button poster-button--outline">
+                  {line.cta}
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Link>
               </article>
             ))}
-          </div>
-        </section>
-
-        <section className="learn-approach ink-field ink-field--1" id="approach">
-          <div className="learn-approach__intro">
-            <p className="series-label">No. 02 · How we work</p>
-            <h2 className="poster-display">Rigour before theatre.</h2>
-            <p>
-              Our four-stage method keeps the intervention close to the business
-              problem—and makes accountability visible throughout. Four
-              switchbacks, one summit.
-            </p>
-          </div>
-          <div className="learn-approach__steps">
-            {[
-              ["01", "Diagnose", "Clarify the performance gap and operating context."],
-              ["02", "Design", "Build the right journey, practice, and reinforcement."],
-              ["03", "Deliver", "Facilitate with senior practitioners and sector fluency."],
-              ["04", "Drive impact", "Track application, behaviour, and agreed business signals."],
-            ].map(([number, title, body]) => (
-              <article key={number}>
-                <span>{number}</span>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="learn-one-force">
-          <div>
-            <p className="series-label">One Force · Post-merger integration</p>
-            <h2 className="poster-display">
-              Two organisations have signed. Has the workforce joined?
-            </h2>
-          </div>
-          <div>
-            <p>
-              Our core product for business leaders navigating an
-              acquisition, merger, or takeover—a focused diagnostic and
-              leadership intervention that harmonises the moving people
-              parts after the transaction closes.
-            </p>
-            <Link href="/learn/one-force" className="poster-button">
-              View the One Force overview
-              <ArrowRight size={17} aria-hidden="true" />
-            </Link>
           </div>
         </section>
 
         <section className="learn-leadership" id="leadership">
-          <p className="series-label">No. 03 · Leadership</p>
+          <p className="series-label">Leadership</p>
           <div className="learn-leadership__grid">
             <article className="learn-leadership__entry">
               <div className="duotone">
@@ -238,27 +153,12 @@ export default function LearnHomePage() {
                 />
               </div>
               <div className="learn-leadership__copy">
-                <h2 className="poster-display">Obafemi Oshinowo</h2>
+                <h2 className="poster-display">{FOUNDER_NAME}</h2>
                 <p className="learn-leadership__role">Founding Partner</p>
-                <div className="learn-leadership__credentials">
-                  <span>
-                    <Award size={15} aria-hidden="true" /> FCIPD
-                  </span>
-                  <span>
-                    <Award size={15} aria-hidden="true" /> GPHR
-                  </span>
-                  <span>
-                    <Award size={15} aria-hidden="true" /> ICF-Certified Coach
-                  </span>
-                </div>
-                <p className="learn-leadership__bio">
-                  A senior HR and organisational development practitioner with
-                  extensive experience across talent, leadership, commercial
-                  capability, and executive coaching in African business contexts.
-                </p>
+                <p className="learn-leadership__bio">{FOUNDER_CREDENTIALS}</p>
                 <a
                   className="text-link"
-                  href="https://www.linkedin.com/in/obafemi-oshinowo/"
+                  href={FOUNDER_LINKEDIN}
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -343,6 +243,7 @@ export default function LearnHomePage() {
         brand="learn"
         statement="Serious capability work begins with a serious business question."
         email="support@ligerlearn.org"
+        phone={GROUP_PHONE}
       />
     </div>
   );

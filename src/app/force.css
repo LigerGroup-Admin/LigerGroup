@@ -78,6 +78,15 @@
   object-fit: cover;
 }
 
+/* Neutral placeholder standing in for the real hero photo — see the
+   TODO(owner) comment in force/page.tsx. Flat ink-deep fill keeps the hero
+   text legible without needing stock photography. */
+.force-hero__scene-placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--ink-deep);
+}
+
 /* Mobile gets its own tighter, more portrait crop of the same photo — the
    desktop crop is landscape-wide, so on a narrow tall viewport object-fit:
    cover has zero vertical slack (the full image height is always forced
@@ -127,6 +136,46 @@
   text-shadow: 0.26rem 0.26rem 0 var(--ink-deep);
 }
 
+/* "Accountable." turns accent-coloured on load, underlined by a line that
+   draws in left to right once (~0.8s). "Managed." and "Vetted." are left
+   alone — no colour change, no animation.
+
+   --ink-2 (the button/brand accent) doesn't clear WCAG AA against the dark
+   hero backdrop (~2.7:1); this lighter tint of the same rust/orange family
+   clears 3:1 (the large-text AA threshold the hero's big display type
+   qualifies for) with margin. */
+.force-hero__word-accent {
+  position: relative;
+  display: inline-block;
+  color: #d9704a;
+}
+
+.force-hero__word-accent::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.06em;
+  height: 0.07em;
+  width: 100%;
+  background: currentColor;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: force-hero-underline 0.8s ease-out 0.1s 1 forwards;
+}
+
+@keyframes force-hero-underline {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .force-hero__word-accent::after {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+
 .force-hero__intro {
   max-width: 35rem;
   margin: 1.6rem 0 0;
@@ -135,9 +184,52 @@
   line-height: 1.7;
 }
 
+.force-hero__cta {
+  display: inline-flex;
+  margin-top: 1.75rem;
+}
+
 .force-hero__caption {
   border-top: 3px solid var(--stock);
   border-bottom: 3px solid var(--ink-deep);
+}
+
+/* AI-SDR pilot teaser */
+.force-pilot-teaser {
+  max-width: 58rem;
+  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+  padding: clamp(1.75rem, 4vw, 2.75rem) 4vw;
+  border: 3px solid var(--ink-deep);
+  background: var(--force-pale, #dfe8ed);
+  text-align: center;
+}
+
+.force-pilot-teaser__kicker {
+  margin: 0 0 0.5rem;
+  color: var(--ink-2);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.82rem;
+}
+
+.force-pilot-teaser h2 {
+  margin: 0 auto;
+  max-width: 42rem;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.force-pilot-teaser__detail {
+  margin: 0.75rem 0 0;
+  font-weight: 700;
+}
+
+.force-pilot-teaser__compare {
+  max-width: 38rem;
+  margin: 0.75rem auto 1.5rem;
+  color: #47554d;
+  font-size: 0.92rem;
+  line-height: 1.6;
 }
 
 /* Roles we place */
@@ -261,9 +353,19 @@
 
 .force-how h2,
 .force-included h2,
-.force-book h2 {
+.force-book h2,
+.force-faq h2 {
   max-width: 40rem;
   font-size: clamp(2.3rem, 4.4vw, 4.4rem);
+}
+
+.force-faq {
+  padding: clamp(4.5rem, 8vw, 8rem) 4vw;
+}
+
+.force-faq .poster-faq {
+  max-width: 48rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
 }
 
 .force-how__steps {
@@ -271,6 +373,28 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1.5rem, 3vw, 2.5rem);
   margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.force-vetting {
+  padding: clamp(4.5rem, 8vw, 8rem) 4vw;
+}
+
+.force-vetting h2 {
+  max-width: 40rem;
+  font-size: clamp(2.3rem, 4.4vw, 4.4rem);
+}
+
+@media (min-width: 981px) {
+  .force-vetting .force-how__steps,
+  .ai-sdr-pilot-weeks .force-how__steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.force-vetting__note {
+  max-width: 42rem;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  font-weight: 700;
 }
 
 .force-how__steps article {
@@ -604,6 +728,125 @@
   text-transform: uppercase;
 }
 
+/* Who you're working with */
+.force-founder {
+  padding: clamp(4.5rem, 8vw, 8rem) 4vw;
+}
+
+.force-founder__grid {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 6vw;
+  margin-top: 2rem;
+}
+
+.force-founder__photo {
+  min-height: 18rem;
+  border: 3px solid var(--ink-deep);
+  overflow: hidden;
+}
+
+.force-founder__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.force-founder h2 {
+  max-width: 34rem;
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+  text-transform: none;
+}
+
+.force-founder__bio {
+  max-width: 34rem;
+  margin: 0 0 1.5rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* AI-SDR pilot page */
+.ai-sdr-hero {
+  min-height: auto;
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+  background: var(--ink-deep);
+}
+
+.ai-sdr-hero h1 {
+  text-transform: none;
+}
+
+.ai-sdr-section__lede {
+  max-width: 44rem;
+  margin: clamp(1.5rem, 3vw, 2rem) 0 0;
+  font-size: 0.98rem;
+  line-height: 1.75;
+}
+
+.ai-sdr-matrix,
+.ai-sdr-report,
+.ai-sdr-pricing {
+  padding: clamp(4.5rem, 8vw, 8rem) 4vw;
+}
+
+.ai-sdr-pilot-weeks__meta {
+  margin: 0.4rem 1.4rem 0;
+  color: var(--ink-2);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ai-sdr-report__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 2rem;
+  max-width: 48rem;
+  margin: clamp(2rem, 4vw, 3rem) 0 1.5rem;
+}
+
+.ai-sdr-report__list div {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.ai-sdr-report__list svg {
+  flex: 0 0 auto;
+  margin-top: 0.2rem;
+  color: var(--ink-2);
+}
+
+.ai-sdr-compliance {
+  padding: 0 4vw clamp(3rem, 6vw, 5rem);
+}
+
+.ai-sdr-closing p {
+  max-width: 34rem;
+  font-family: var(--display);
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  text-transform: none;
+}
+
+.ai-sdr-signoff {
+  max-width: 58rem;
+  margin: 0 auto;
+  padding: 0 4vw clamp(3rem, 6vw, 4rem);
+  color: #47554d;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .ai-sdr-report__list {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Requirement page */
 .force-requirement {
   min-height: 100vh;
@@ -674,8 +917,13 @@
 
   .force-managed,
   .force-book,
-  .force-requirement__grid {
+  .force-requirement__grid,
+  .force-founder__grid {
     grid-template-columns: 1fr;
+  }
+
+  .force-founder__photo-placeholder {
+    min-height: 12rem;
   }
 
   .force-book__intro,

@@ -46,18 +46,70 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* Anchored on her face (not the default centre) so a narrow, tall mobile
+     crop doesn't push it out of frame. */
+  object-position: 62% 32%;
 }
 
+/* Strong navy behind the text on the left, fading to clear by roughly
+   two-thirds across so the photo's subject reads bright and natural on the
+   right. Mobile gets its own vertical wash instead (see below) since the
+   stacked layout no longer has a distinct "left text / right photo" split
+   to key the gradient off. */
 .remote-hero__scene::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--ink-deep) 35%, transparent) 0%,
-    color-mix(in srgb, var(--ink-deep) 55%, transparent) 55%,
-    color-mix(in srgb, var(--ink-deep) 85%, transparent) 100%
+    90deg,
+    color-mix(in srgb, var(--ink-deep) 88%, transparent) 0%,
+    color-mix(in srgb, var(--ink-deep) 70%, transparent) 28%,
+    color-mix(in srgb, var(--ink-deep) 30%, transparent) 50%,
+    transparent 68%
   );
+}
+
+@media (max-width: 640px) {
+  .remote-hero__scene::after {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--ink-deep) 45%, transparent) 0%,
+      color-mix(in srgb, var(--ink-deep) 65%, transparent) 55%,
+      color-mix(in srgb, var(--ink-deep) 88%, transparent) 100%
+    );
+  }
+}
+
+.remote-hero__phrase--accent {
+  position: relative;
+  display: inline-block;
+  color: var(--ink-2);
+}
+
+.remote-hero__phrase--accent::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.06em;
+  height: 0.06em;
+  width: 100%;
+  background: currentColor;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: remote-hero-underline 0.8s ease-out 0.1s 1 forwards;
+}
+
+@keyframes remote-hero-underline {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .remote-hero__phrase--accent::after {
+    animation: none;
+    transform: scaleX(1);
+  }
 }
 
 .remote-hero__copy {
@@ -90,6 +142,30 @@
 
 .remote-hero__caption .caption-bar__imperative {
   color: var(--stock);
+}
+
+/* Proof strip — sits in normal page flow below the hero, so it needs dark
+   text on the light stock background rather than the hero's light-on-dark
+   treatment. */
+.remote-proof-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.6rem;
+  margin: 0;
+  padding: 0.9rem 4vw;
+  background: var(--stock-deep);
+  color: var(--liger-ink);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-align: center;
+  justify-content: center;
+}
+
+.remote-proof-strip span:not(:last-child)::after {
+  content: "·";
+  margin-left: 0.6rem;
+  color: var(--ink-2, #467e6b);
 }
 
 .remote-hero__proof {
@@ -175,6 +251,60 @@
 
 .remote-facts__pay a:hover {
   color: var(--ink-2);
+}
+
+.remote-facts__pay-note {
+  margin: 0.75rem 0 0;
+  color: #47566b;
+  font-size: 0.68rem;
+  line-height: 1.55;
+}
+
+/* What happens after you pay */
+.remote-after-pay {
+  padding: clamp(3.5rem, 7vw, 6rem) 4vw;
+}
+
+.remote-after-pay h2 {
+  max-width: 30rem;
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+}
+
+.remote-after-pay__list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
+  margin: clamp(2rem, 4vw, 3rem) 0 1.75rem;
+}
+
+.remote-after-pay__list > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 0.9rem;
+  border: 2px solid var(--ink-deep);
+  text-align: center;
+}
+
+.remote-after-pay__list span {
+  font-family: var(--display);
+  font-size: 1.3rem;
+  color: var(--ink-1);
+}
+
+.remote-after-pay__list p {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.remote-after-pay__note {
+  max-width: 44rem;
+  margin: 0;
+  color: #47566b;
+  font-size: 0.85rem;
+  line-height: 1.65;
 }
 
 .remote-faq__pay {
@@ -752,6 +882,20 @@
   font-size: clamp(2.4rem, 4.4vw, 4.4rem);
 }
 
+.remote-founder {
+  margin: 0;
+  padding: 1.1rem 4vw;
+  border-top: 2px solid color-mix(in srgb, var(--ink-deep) 15%, transparent);
+  color: #47566b;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.remote-founder a {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
 /* Sponsor page */
 .remote-sponsor-page {
   min-height: 100vh;
@@ -915,6 +1059,10 @@
     grid-template-columns: 1fr;
   }
 
+  .remote-after-pay__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .remote-apply__intro,
   .remote-sponsor-page__intro {
     position: static;
@@ -942,8 +1090,39 @@
 }
 
 @media (max-width: 640px) {
+  /* The proof strip between the hero and the caption bar (with the Apply
+     CTA) takes space the hero's min-height budget didn't originally
+     account for, so give some of it back here to keep that button
+     on-screen without scrolling on a typical phone viewport. */
+  .remote-hero {
+    min-height: 16rem;
+  }
+
+  /* The unconditional h1 size (floor 2.7rem) wraps each phrase onto two
+     lines at this width, which — combined with the proof strip this hero
+     didn't originally budget height for — was pushing the caption bar's
+     Apply button below the fold on common phone viewports. */
+  .remote-hero h1 {
+    font-size: clamp(1.9rem, 9.5vw, 2.6rem);
+  }
+
+  .remote-hero__intro {
+    margin-top: 0.9rem;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .remote-proof-strip {
+    padding: 0.5rem 4vw;
+    font-size: 0.62rem;
+  }
+
   .remote-facts {
     grid-template-columns: 1fr;
+  }
+
+  .remote-after-pay__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .remote-facts > div {

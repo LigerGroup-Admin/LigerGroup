@@ -18,10 +18,13 @@
   letter-spacing: 0.05em;
 }
 
+/* White/maroon — not the brass/gold default — the only place this class
+   is used on LigerLearn is the "Explore our work" button in the hero's
+   caption band, and "no gold anywhere in the hero" rules out --ink-3 here. */
 .learn-root .poster-button--warm {
-  border-color: var(--ink-3);
-  background: var(--ink-3);
-  color: var(--ink-deep);
+  border-color: var(--stock);
+  background: var(--stock);
+  color: #660000;
 }
 
 /* Hero */
@@ -50,16 +53,218 @@
   object-fit: cover;
 }
 
+/* Keeps Obafemi (sharp, right-of-centre in the source photo) visible on
+   the right on desktop; re-centred on mobile so he doesn't get cropped out
+   of a much narrower, taller frame. */
+.learn-hero__scene-img {
+  object-position: 70% 50%;
+}
+
+@media (max-width: 640px) {
+  .learn-hero__scene-img {
+    object-position: 65% 50%;
+  }
+}
+
+/* Flat fill standing in for a photo on subpages that don't have their own
+   hero image yet. */
+.learn-hero__scene-placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--ink-deep);
+}
+
+.learn-subpage-hero {
+  min-height: auto;
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+}
+
+/* Participant videos (leadership-capability subpage) */
+.learn-participant-videos {
+  padding: clamp(4.5rem, 8vw, 8rem) 4vw;
+}
+
+.learn-participant-videos__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 18rem));
+  gap: 1.5rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+/* Recordings are portrait (9:16, confirmed against the actual video via
+   YouTube's oEmbed response) — fixed via aspect-ratio rather than the 16:9
+   assumption used elsewhere, and the grid column above is capped at 18rem
+   so a tall 9:16 box never grows tall enough to dominate the page on a wide
+   desktop viewport. */
+.learn-participant-videos__embed {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  max-width: 18rem;
+  border: 3px solid var(--ink-deep);
+  overflow: hidden;
+  background: var(--ink-deep);
+}
+
+.learn-participant-videos__embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.learn-participant-videos__play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+/* The supplied title-card poster is a designed graphic (4:5, white
+   background) rather than a video frame — contain it in full rather than
+   cropping it to fill the 9:16 frame. */
+.learn-participant-videos__play img {
+  object-fit: contain;
+  background: var(--stock);
+}
+
+.learn-participant-videos__quote {
+  max-width: 34rem;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--ink-deep);
+  font-size: 0.98rem;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.learn-participant-videos__quote footer {
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.learn-participant-videos__play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink-deep) 70%, transparent);
+  color: var(--stock);
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.learn-participant-videos__play:hover .learn-participant-videos__play-icon {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: var(--ink-deep);
+}
+
+.learn-participant-videos__grid figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* Recent work credit line */
+.learn-recent-work {
+  padding: 0 4vw clamp(2.5rem, 5vw, 4rem);
+}
+
+.learn-recent-work__entry {
+  margin: 0.5rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.learn-recent-work__fees {
+  margin: 1rem 0 0;
+  color: var(--ink-3);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Closing CTA banner (leadership-capability, executive-search) */
+.learn-cta-closing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: clamp(2rem, 4vw, 3rem) 4vw;
+}
+
+.learn-cta-closing p {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+}
+
+/* Hero overlay is navy, scoped to this element only — the rest of the
+   brand's purple/maroon ink tokens (--ink-deep, --ink-1) are unchanged, so
+   borders and other dark surfaces elsewhere on Learn pages stay as they
+   were. */
+/* Strong navy behind the text on the left, fading to clear toward the
+   right so the photo (Obafemi, positioned ~70% across on desktop) shows
+   clearly — same treatment as the Remote hero. Mobile falls back to a
+   vertical wash since the stacked layout has no left/right split to key
+   the gradient off. */
 .learn-hero__scene::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--ink-deep) 35%, transparent) 0%,
-    color-mix(in srgb, var(--ink-deep) 55%, transparent) 55%,
-    color-mix(in srgb, var(--ink-deep) 85%, transparent) 100%
+    90deg,
+    color-mix(in srgb, #161422 88%, transparent) 0%,
+    color-mix(in srgb, #161422 70%, transparent) 28%,
+    color-mix(in srgb, #161422 30%, transparent) 50%,
+    transparent 68%
   );
+}
+
+@media (max-width: 640px) {
+  .learn-hero__scene::after {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, #161422 45%, transparent) 0%,
+      color-mix(in srgb, #161422 65%, transparent) 55%,
+      color-mix(in srgb, #161422 88%, transparent) 100%
+    );
+  }
+}
+
+/* Slow, one-time zoom on the hero photo — scale(1) to scale(1.05) over
+   ~20s, then it simply stays at 1.05 (no loop). Needs its own layer
+   (img, not the ::after overlay) since transforming .learn-hero__scene
+   itself would also scale the dark overlay and distort the gradient. */
+.learn-hero__scene--zoom img {
+  animation: learn-hero-zoom 20s ease-out 1 forwards;
+}
+
+@keyframes learn-hero-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .learn-hero__scene--zoom img {
+    animation: none;
+  }
 }
 
 .learn-hero__copy {
@@ -78,6 +283,44 @@
   text-shadow: 0.24rem 0.24rem 0 var(--ink-deep);
 }
 
+/* Thin maroon-tint underline beneath "business problem." that draws in
+   once on load, left to right. */
+/* Rose tint clears 9:1 against the navy overlay (comfortably AA/AAA); the
+   underline uses a lighter maroon than the brand's base #660000, which at
+   only ~1.35:1 against navy would barely register — #b94a4a stays in the
+   same maroon family but actually reads as a visible line (~3.6:1). */
+.learn-hero__underline {
+  position: relative;
+  display: inline-block;
+  color: #e3a8a8;
+}
+
+.learn-hero__underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.18em;
+  height: 0.09em;
+  width: 100%;
+  background: #b94a4a;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: learn-hero-underline 0.8s ease-out 0.2s 1 forwards;
+}
+
+@keyframes learn-hero-underline {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .learn-hero__underline::after {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+
 .learn-hero__intro {
   max-width: 38rem;
   margin: 1.6rem 0 0;
@@ -86,8 +329,34 @@
   line-height: 1.7;
 }
 
+.learn-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.75rem;
+}
+
+.learn-hero__cta--solid {
+  background: var(--stock);
+  border-color: var(--stock);
+  color: #660000;
+}
+
 .learn-hero__caption {
   border-top: 3px solid var(--ink-deep);
+  background-color: #660000;
+}
+
+.learn-hero__caption .caption-bar__imperative {
+  color: var(--stock);
+}
+
+/* Explore-our-work CTA: white, maroon text (was the brass/gold warm
+   button) — the only place .poster-button--warm is used on LigerLearn. */
+.learn-root .poster-button--warm {
+  border-color: var(--stock);
+  background: var(--stock);
+  color: #660000;
 }
 
 /* Trust roll — organisations set like an engraved donor board */
@@ -264,9 +533,54 @@
 }
 
 .learn-practices h2,
-.learn-approach h2 {
+.learn-approach h2,
+.learn-services h2 {
   max-width: 42rem;
   font-size: clamp(2.2rem, 4.2vw, 4rem);
+}
+
+.learn-services {
+  padding: clamp(4.5rem, 8vw, 8rem) 4vw;
+}
+
+.learn-services__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.learn-services__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  border: 3px solid var(--ink-deep);
+  background: white;
+}
+
+.learn-services__audience {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.learn-services__card h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.learn-services__card > p:not(.learn-services__audience) {
+  margin: 0 0 0.5rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
 }
 
 .learn-practices__grid {
@@ -501,7 +815,7 @@
 .learn-conversation {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  align-items: end;
+  align-items: start;
   gap: 5vw;
   padding: clamp(4.5rem, 8vw, 8rem) 4vw;
 }
@@ -654,6 +968,12 @@
   border: 3px solid var(--stock);
 }
 
+/* An odd-numbered final item (e.g. the 5-step executive search process)
+   would otherwise sit alone in a half-empty last row — span it full width. */
+.one-force-signals__grid > article:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .one-force-signals__grid article > span {
   display: block;
   margin-bottom: 1.8rem;
@@ -745,7 +1065,8 @@
     grid-template-columns: 1fr;
   }
 
-  .learn-practices__grid {
+  .learn-practices__grid,
+  .learn-services__grid {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -765,6 +1086,8 @@
 
 @media (max-width: 640px) {
   .learn-practices__grid,
+  .learn-services__grid,
+  .learn-participant-videos__grid,
   .one-force-signals__grid {
     grid-template-columns: 1fr;
   }
