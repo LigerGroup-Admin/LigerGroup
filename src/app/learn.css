@@ -18,10 +18,13 @@
   letter-spacing: 0.05em;
 }
 
+/* White/maroon — not the brass/gold default — the only place this class
+   is used on LigerLearn is the "Explore our work" button in the hero's
+   caption band, and "no gold anywhere in the hero" rules out --ink-3 here. */
 .learn-root .poster-button--warm {
-  border-color: var(--ink-3);
-  background: var(--ink-3);
-  color: var(--ink-deep);
+  border-color: var(--stock);
+  background: var(--stock);
+  color: #660000;
 }
 
 /* Hero */
@@ -48,6 +51,19 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Keeps Obafemi (sharp, right-of-centre in the source photo) visible on
+   the right on desktop; re-centred on mobile so he doesn't get cropped out
+   of a much narrower, taller frame. */
+.learn-hero__scene-img {
+  object-position: 70% 50%;
+}
+
+@media (max-width: 640px) {
+  .learn-hero__scene-img {
+    object-position: 65% 50%;
+  }
 }
 
 /* Flat fill standing in for a photo on subpages that don't have their own
@@ -107,8 +123,29 @@
   cursor: pointer;
 }
 
+/* The supplied title-card poster is a designed graphic (4:5, white
+   background) rather than a video frame — contain it in full rather than
+   cropping it to fill the 9:16 frame. */
 .learn-participant-videos__play img {
-  object-fit: cover;
+  object-fit: contain;
+  background: var(--stock);
+}
+
+.learn-participant-videos__quote {
+  max-width: 34rem;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--ink-deep);
+  font-size: 0.98rem;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.learn-participant-videos__quote footer {
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  font-style: normal;
+  font-weight: 700;
 }
 
 .learn-participant-videos__play-icon {
@@ -178,16 +215,33 @@
    brand's purple/maroon ink tokens (--ink-deep, --ink-1) are unchanged, so
    borders and other dark surfaces elsewhere on Learn pages stay as they
    were. */
+/* Strong navy behind the text on the left, fading to clear toward the
+   right so the photo (Obafemi, positioned ~70% across on desktop) shows
+   clearly — same treatment as the Remote hero. Mobile falls back to a
+   vertical wash since the stacked layout has no left/right split to key
+   the gradient off. */
 .learn-hero__scene::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    180deg,
-    color-mix(in srgb, #161422 35%, transparent) 0%,
-    color-mix(in srgb, #161422 55%, transparent) 55%,
-    color-mix(in srgb, #161422 85%, transparent) 100%
+    90deg,
+    color-mix(in srgb, #161422 88%, transparent) 0%,
+    color-mix(in srgb, #161422 70%, transparent) 28%,
+    color-mix(in srgb, #161422 30%, transparent) 50%,
+    transparent 68%
   );
+}
+
+@media (max-width: 640px) {
+  .learn-hero__scene::after {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, #161422 45%, transparent) 0%,
+      color-mix(in srgb, #161422 65%, transparent) 55%,
+      color-mix(in srgb, #161422 88%, transparent) 100%
+    );
+  }
 }
 
 /* Slow, one-time zoom on the hero photo — scale(1) to scale(1.05) over
@@ -231,9 +285,14 @@
 
 /* Thin maroon-tint underline beneath "business problem." that draws in
    once on load, left to right. */
+/* Rose tint clears 9:1 against the navy overlay (comfortably AA/AAA); the
+   underline uses a lighter maroon than the brand's base #660000, which at
+   only ~1.35:1 against navy would barely register — #b94a4a stays in the
+   same maroon family but actually reads as a visible line (~3.6:1). */
 .learn-hero__underline {
   position: relative;
   display: inline-block;
+  color: #e3a8a8;
 }
 
 .learn-hero__underline::after {
@@ -243,7 +302,7 @@
   bottom: -0.18em;
   height: 0.09em;
   width: 100%;
-  background: color-mix(in srgb, #660000 55%, transparent);
+  background: #b94a4a;
   transform-origin: left center;
   transform: scaleX(0);
   animation: learn-hero-underline 0.8s ease-out 0.2s 1 forwards;

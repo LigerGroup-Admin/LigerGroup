@@ -59,11 +59,12 @@ export default function LearnHomePage() {
         <section className="learn-hero poster-sheet" aria-label="LigerLearn">
           <div className="learn-hero__scene learn-hero__scene--zoom">
             <Image
-              src="/images/learn/boardroom.jpg"
-              alt="A leadership team celebrating a win together"
+              src="/images/learn/coronation-group.webp"
+              alt="Obafemi Oshinowo with participants at the Coronation Insurance Agency Sales Leadership Training"
               fill
               priority
               sizes="100vw"
+              className="learn-hero__scene-img"
             />
           </div>
           <div className="learn-hero__copy reveal">
@@ -76,9 +77,7 @@ export default function LearnHomePage() {
               <span className="learn-hero__underline">business problem.</span>
             </h1>
             <p className="learn-hero__intro">
-              LigerLearn works with organisations across Africa to build the
-              leadership, commercial capability, and workforce alignment
-              their strategy demands. The programme follows from the problem.
+              Leadership, commercial capability and workforce alignment.
             </p>
             <div className="learn-hero__ctas">
               <Link href="/learn/leadership-capability" className="poster-button learn-hero__cta--solid">
@@ -95,7 +94,7 @@ export default function LearnHomePage() {
 
         <div className="caption-bar ink-field ink-field--1 learn-hero__caption">
           <p className="caption-bar__imperative">
-            Performance before programmes.
+            <strong>Performance</strong> before programmes.
           </p>
           <Link href="#work" className="poster-button poster-button--warm">
             Explore our work

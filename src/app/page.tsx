@@ -180,7 +180,7 @@ export default function GroupHomePage() {
           ))}
       </section>
 
-      <section className="group-together ink-field ink-field--2" aria-label="How our businesses work together">
+      <section className="group-together" aria-label="How our businesses work together">
         <p className="series-label">How our businesses work together</p>
         <div className="group-together__flow">
           {workflow.flatMap((step, index) => {

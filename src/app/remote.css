@@ -46,6 +46,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* Anchored on her face (not the default centre) so a narrow, tall mobile
+     crop doesn't push it out of frame. */
+  object-position: 62% 32%;
 }
 
 /* Strong navy behind the text on the left, fading to clear by roughly
@@ -78,7 +81,35 @@
 }
 
 .remote-hero__phrase--accent {
+  position: relative;
+  display: inline-block;
   color: var(--ink-2);
+}
+
+.remote-hero__phrase--accent::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.06em;
+  height: 0.06em;
+  width: 100%;
+  background: currentColor;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: remote-hero-underline 0.8s ease-out 0.1s 1 forwards;
+}
+
+@keyframes remote-hero-underline {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .remote-hero__phrase--accent::after {
+    animation: none;
+    transform: scaleX(1);
+  }
 }
 
 .remote-hero__copy {

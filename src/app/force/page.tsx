@@ -197,11 +197,11 @@ export default function ForceHomePage() {
           <div className="force-hero__copy reveal">
             <p className="hero-chip">Remote talent without the uncertainty</p>
             <h1 className="force-hero__headline">
-              <span className="force-hero__word force-hero__word--1">Managed.</span>
+              Managed.
               <br />
-              <span className="force-hero__word force-hero__word--2">Vetted.</span>
+              Vetted.
               <br />
-              <span className="force-hero__word force-hero__word--3">Accountable.</span>
+              <span className="force-hero__word--3">Accountable.</span>
             </h1>
             <Link href={CALENDLY_URL} className="poster-button force-hero__cta">
               Book a 30-minute call

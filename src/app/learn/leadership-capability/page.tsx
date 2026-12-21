@@ -53,8 +53,8 @@ const participantVideos: {
 }[] = [
   {
     videoId: "Di3mF5LffIU",
-    poster: "/images/learn/coronation-training-poster.jpg",
-    posterAlt: "Coronation Insurance Agency Sales Leadership Training",
+    poster: "/images/learn/coronation-video-cover.jpg",
+    posterAlt: "Coronation Insurance Agency Sales Leadership Training: in participants' own words",
     caption: "Participants, Coronation Insurance Agency Sales Leadership Training",
   },
 ];
@@ -152,12 +152,23 @@ export default function LeadershipCapabilityPage() {
       {participantVideos.length > 0 ? (
         <section className="learn-participant-videos">
           <p className="series-label">What participants say</p>
-          <h2 className="poster-display">Hearing it from the room.</h2>
+          <h2 className="poster-display">
+            Coronation Insurance Agency Sales Leadership Training: in
+            participants&rsquo; own words
+          </h2>
           <div className="learn-participant-videos__grid">
             {participantVideos.map((video) => (
               <YoutubeTestimonial key={video.videoId} {...video} />
             ))}
           </div>
+          <blockquote className="learn-participant-videos__quote">
+            &ldquo;The most valuable aspect was the practical strategies on
+            team management, effective communication, and client engagement.
+            I also appreciated the insights on consistency, follow-up, and
+            accountability, as they are essential for improving sales results
+            and overall performance.&rdquo;
+            <footer>Participant, Stanbic IBTC Sales Leadership Retreat</footer>
+          </blockquote>
         </section>
       ) : null}
 
@@ -165,6 +176,9 @@ export default function LeadershipCapabilityPage() {
         <p className="series-label">Recent work</p>
         <p className="learn-recent-work__entry">
           Coronation Insurance Agency (sales leadership training)
+        </p>
+        <p className="learn-recent-work__entry">
+          Stanbic IBTC (sales leadership retreat)
         </p>
       </section>
 
