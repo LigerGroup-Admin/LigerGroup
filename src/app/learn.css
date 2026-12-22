@@ -186,15 +186,6 @@
   font-weight: 700;
 }
 
-.learn-recent-work__fees {
-  margin: 1rem 0 0;
-  color: var(--ink-3);
-  font-size: 0.8rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
 /* Closing CTA banner (leadership-capability, executive-search) */
 .learn-cta-closing {
   display: flex;

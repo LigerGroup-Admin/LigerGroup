@@ -22,6 +22,16 @@
   color: var(--stock);
 }
 
+/* Header CTA (desktop + mobile menu): the same amber used for the hero's
+   "a career that travels." highlight, with navy text — ~6.4:1 contrast,
+   passes WCAG AA for both normal and large text. */
+.remote-root .site-header__cta,
+.remote-root .site-header__mobile-cta {
+  border-color: var(--ink-deep);
+  background: var(--ink-2);
+  color: var(--ink-deep);
+}
+
 /* Hero — the dawn sheet */
 .remote-hero {
   position: relative;
