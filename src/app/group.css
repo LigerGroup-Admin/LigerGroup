@@ -292,87 +292,6 @@
   text-transform: uppercase;
 }
 
-/* Backed by the group — condensed trust strip near the bottom */
-/* How our businesses work together — rendered as a left-to-right pipeline
-   (Learn builds capability -> Remote develops talent -> Force deploys it),
-   not three unrelated sentences, since that's literally how the hand-off
-   between the three businesses works. */
-.group-together {
-  padding: clamp(3rem, 6vw, 5rem) 4vw;
-}
-
-.group-together__flow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  justify-content: center;
-  gap: 1.1rem;
-  margin-top: 2.25rem;
-}
-
-.group-together__card {
-  --card-accent: var(--ink-deep);
-  display: flex;
-  flex: 1 1 15rem;
-  max-width: 19rem;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.9rem;
-  padding: 1.75rem 1.6rem 1.9rem;
-  border: 2px solid var(--ink-deep);
-  border-top: 5px solid var(--card-accent);
-  background: color-mix(in srgb, var(--stock) 82%, transparent);
-  box-shadow: 0.4rem 0.4rem 0 color-mix(in srgb, var(--ink-deep) 18%, transparent);
-}
-
-.group-together__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 3.75rem;
-  height: 3.75rem;
-  border-radius: 50%;
-  background: var(--card-accent);
-  color: var(--stock);
-}
-
-.group-together__card h3 {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: 1.4rem;
-  font-weight: 600;
-  color: var(--card-accent);
-}
-
-.group-together__card p {
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.55;
-}
-
-.group-together__arrow {
-  flex: 0 0 auto;
-  align-self: center;
-  color: var(--ink-deep);
-  opacity: 0.65;
-}
-
-@media (max-width: 760px) {
-  .group-together__flow {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .group-together__card {
-    max-width: none;
-  }
-
-  .group-together__arrow {
-    align-self: center;
-    transform: rotate(90deg);
-  }
-}
-
 .group-founder {
   margin: 0;
   padding: 1.25rem 4vw;
@@ -386,6 +305,7 @@
   text-decoration: underline;
 }
 
+/* Backed by the group — condensed trust strip near the bottom */
 .group-trust {
   padding: clamp(2rem, 4vw, 3rem) 4vw;
   border-top: 2px solid color-mix(in srgb, var(--ink-deep) 20%, transparent);
@@ -489,9 +409,6 @@
     height: 13rem;
   }
 
-  .group-together__list {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 600px) {

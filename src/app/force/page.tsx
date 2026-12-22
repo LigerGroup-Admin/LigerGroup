@@ -201,7 +201,7 @@ export default function ForceHomePage() {
               <br />
               Vetted.
               <br />
-              <span className="force-hero__word--3">Accountable.</span>
+              <span className="force-hero__word-accent">Accountable.</span>
             </h1>
             <Link href={CALENDLY_URL} className="poster-button force-hero__cta">
               Book a 30-minute call
