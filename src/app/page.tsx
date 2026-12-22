@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight, GraduationCap, Rocket, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
@@ -32,30 +32,6 @@ const socialIcons = {
   telegram: TelegramIcon,
 };
 
-const workflow = [
-  {
-    key: "learn",
-    icon: GraduationCap,
-    name: "LigerLearn",
-    accent: "#902f2f",
-    body: "Builds organisational and leadership capability.",
-  },
-  {
-    key: "remote",
-    icon: Users,
-    name: "LigerRemote",
-    accent: "#467e6b",
-    body: "Develops talent and readiness.",
-  },
-  {
-    key: "force",
-    icon: Rocket,
-    name: "LigerForce",
-    accent: "#0097b2",
-    body: "Deploys and manages that talent for international clients.",
-  },
-] as const;
-
 const series = [
   {
     key: "remote",
@@ -80,8 +56,8 @@ const series = [
     series: "For UK & US growth businesses",
     description: "Managed remote professionals and AI-SDR for UK & US businesses.",
     imperative: "Add capacity",
-    heroImage: "/images/force/hero.jpg",
-    heroAlt: "Two business leaders shaking hands over a deal",
+    heroImage: "/images/force/headset-laptop.jpg",
+    heroAlt: "Headset resting on a laptop, ready for remote work",
     vars: {
       "--poster-ink": "#1f2b26",
       "--poster-accent": "#b5482f",
@@ -178,37 +154,6 @@ export default function GroupHomePage() {
               </div>
             </a>
           ))}
-      </section>
-
-      <section className="group-together" aria-label="How our businesses work together">
-        <p className="series-label">How our businesses work together</p>
-        <div className="group-together__flow">
-          {workflow.flatMap((step, index) => {
-            const card = (
-              <div
-                key={step.key}
-                className="group-together__card"
-                style={{ "--card-accent": step.accent } as React.CSSProperties}
-              >
-                <span className="group-together__icon">
-                  <step.icon size={34} aria-hidden="true" />
-                </span>
-                <h3>{step.name}</h3>
-                <p>{step.body}</p>
-              </div>
-            );
-            if (index === workflow.length - 1) return [card];
-            return [
-              card,
-              <ArrowRight
-                key={`${step.key}-arrow`}
-                className="group-together__arrow"
-                size={36}
-                aria-hidden="true"
-              />,
-            ];
-          })}
-        </div>
       </section>
 
       <ClientTrust
