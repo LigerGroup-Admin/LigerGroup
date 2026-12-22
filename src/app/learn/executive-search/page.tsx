@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/executive-search",
   title: "Retained Executive Search | LigerLearn",
   description:
-    "Confidential, retained search for senior and critical roles, for boards, CEOs and founders. No fees.",
+    "Confidential, retained search for senior and critical roles, for boards, CEOs and founders.",
 });
 
 const processSteps = [
@@ -149,7 +149,6 @@ export default function ExecutiveSearchPage() {
         <p className="learn-recent-work__entry">
           IOMI Water Company (MD search)
         </p>
-        <p className="learn-recent-work__fees">No fees.</p>
       </section>
 
       <section className="ink-field ink-field--3 learn-cta-closing">

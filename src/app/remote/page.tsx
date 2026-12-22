@@ -116,8 +116,8 @@ export default function RemoteHomePage() {
           { label: "For sponsors", href: "/remote/sponsor" },
           { label: "FAQs", href: "#faqs" },
         ]}
-        cta={{ label: APPLY_CTA, href: "#apply" }}
-        announcement={<span>Next cohort · Limited places</span>}
+        cta={{ label: "Apply now", href: "#apply" }}
+        announcement={<span>Next cohort starts 18 January 2027 · Limited places</span>}
       />
 
       <main id="main-content">
