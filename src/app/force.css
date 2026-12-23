@@ -204,7 +204,29 @@
   text-align: center;
 }
 
+/* Card entrance — overrides poster.css's generic .scroll-reveal fade/lift
+   (14px, 360ms) with the larger, slower motion this teaser calls for.
+   Classes are applied once by the shared ScrollReveal IntersectionObserver
+   (scroll-reveal.tsx) the first time the card crosses into view; that
+   component never adds .scroll-reveal at all under prefers-reduced-motion,
+   so this (and every child animation below, all gated on
+   .scroll-reveal--visible) is skipped entirely in that case. */
+.force-root .force-pilot-teaser.scroll-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.force-root .force-pilot-teaser.scroll-reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .force-pilot-teaser__kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
   margin: 0 0 0.5rem;
   color: var(--ink-2);
   font-weight: 700;
@@ -213,15 +235,111 @@
   font-size: 0.82rem;
 }
 
-.force-pilot-teaser h2 {
+/* Live dot — a solid 8px dot (always visible once the card is) with a ring
+   that pulses outward 3 times (animation-iteration-count, not infinite)
+   then stops, leaving just the solid dot. */
+.force-pilot-teaser__dot {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--ink-2);
+}
+
+.force-pilot-teaser__dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--ink-2);
+  opacity: 0;
+}
+
+.force-pilot-teaser.scroll-reveal--visible .force-pilot-teaser__dot::after {
+  animation: force-pilot-dot-pulse 1.3s ease-out 0.1s 3;
+}
+
+@keyframes force-pilot-dot-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.force-pilot-teaser__headline {
   margin: 0 auto;
   max-width: 42rem;
   font-size: clamp(1.5rem, 3vw, 2.2rem);
+  text-wrap: balance;
+}
+
+/* Headline in two beats — each clause fades/slides up on its own,
+   staggered 0.4s apart, once the card is in view. */
+.force-pilot-teaser__beat {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.force-pilot-teaser.scroll-reveal--visible .force-pilot-teaser__beat--1 {
+  animation: force-pilot-beat-in 0.5s ease-out 0.2s forwards;
+}
+
+.force-pilot-teaser.scroll-reveal--visible .force-pilot-teaser__beat--2 {
+  animation: force-pilot-beat-in 0.5s ease-out 0.6s forwards;
+}
+
+@keyframes force-pilot-beat-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* "owns the results" underline — same draw-in treatment as the hero's
+   "Accountable." accent above (force-hero-underline). */
+.force-pilot-teaser__underline {
+  position: relative;
+  display: inline-block;
+}
+
+.force-pilot-teaser__underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.06em;
+  height: 0.07em;
+  width: 100%;
+  background: var(--ink-2);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.force-pilot-teaser.scroll-reveal--visible .force-pilot-teaser__underline::after {
+  animation: force-pilot-underline 0.8s ease-out 1.1s forwards;
+}
+
+@keyframes force-pilot-underline {
+  to {
+    transform: scaleX(1);
+  }
 }
 
 .force-pilot-teaser__detail {
   margin: 0.75rem 0 0;
   font-weight: 700;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.force-pilot-teaser.scroll-reveal--visible .force-pilot-teaser__detail {
+  animation: force-pilot-beat-in 0.5s ease-out 1.1s forwards;
 }
 
 .force-pilot-teaser__compare {
@@ -230,6 +348,73 @@
   color: #47554d;
   font-size: 0.92rem;
   line-height: 1.6;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.force-pilot-teaser.scroll-reveal--visible .force-pilot-teaser__compare {
+  animation: force-pilot-beat-in 0.5s ease-out 1.4s forwards;
+}
+
+/* Button — arrow nudges forward and back once after the headline settles,
+   then nudges forward again (persistently) on hover/focus, with the
+   button's fill darkening slightly to match. */
+.force-pilot-teaser__cta {
+  transition: background-color 0.2s ease-out;
+}
+
+.force-pilot-teaser__cta:hover,
+.force-pilot-teaser__cta:focus-visible {
+  background: color-mix(in srgb, var(--ink-2) 82%, black);
+}
+
+.force-pilot-teaser__cta-arrow {
+  transition: transform 0.2s ease-out;
+}
+
+.force-pilot-teaser.scroll-reveal--visible .force-pilot-teaser__cta-arrow {
+  animation: force-pilot-arrow-nudge 0.5s ease-out 1.9s;
+}
+
+.force-pilot-teaser__cta:hover .force-pilot-teaser__cta-arrow,
+.force-pilot-teaser__cta:focus-visible .force-pilot-teaser__cta-arrow {
+  transform: translateX(4px);
+}
+
+@keyframes force-pilot-arrow-nudge {
+  50% {
+    transform: translateX(6px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .force-pilot-teaser__dot::after,
+  .force-pilot-teaser__beat,
+  .force-pilot-teaser__underline::after,
+  .force-pilot-teaser__detail,
+  .force-pilot-teaser__compare,
+  .force-pilot-teaser__cta-arrow {
+    animation: none !important;
+  }
+
+  .force-pilot-teaser__beat,
+  .force-pilot-teaser__detail,
+  .force-pilot-teaser__compare {
+    opacity: 1;
+    transform: none;
+  }
+
+  .force-pilot-teaser__underline::after {
+    transform: scaleX(1);
+  }
+
+  .force-pilot-teaser__cta:hover .force-pilot-teaser__cta-arrow,
+  .force-pilot-teaser__cta:focus-visible .force-pilot-teaser__cta-arrow {
+    transform: none;
+  }
 }
 
 /* Roles we place */
