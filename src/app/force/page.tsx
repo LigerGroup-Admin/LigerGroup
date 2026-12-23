@@ -222,19 +222,29 @@ export default function ForceHomePage() {
 
         <section className="force-pilot-teaser" aria-label="AI-SDR pilot">
           <p className="force-pilot-teaser__kicker">
+            <span className="force-pilot-teaser__dot" aria-hidden="true" />
             Now booking: Managed AI-SDR pilot.
           </p>
-          <h2 className="poster-display">
-            AI does the volume, a named operator owns the results.
+          <h2 className="poster-display force-pilot-teaser__headline">
+            <span className="force-pilot-teaser__beat force-pilot-teaser__beat--1">
+              AI does the volume,
+            </span>{" "}
+            <span className="force-pilot-teaser__beat force-pilot-teaser__beat--2">
+              a named operator{" "}
+              <span className="force-pilot-teaser__underline">owns the results</span>.
+            </span>
           </h2>
           <p className="force-pilot-teaser__detail">60 days, no long contract.</p>
           <p className="force-pilot-teaser__compare">
             A managed seat is a person working for you. The AI-SDR pilot is a
             sales outcome run for you.
           </p>
-          <Link href="/force/ai-sdr-pilot" className="poster-button poster-button--outline">
+          <Link
+            href="/force/ai-sdr-pilot"
+            className="poster-button poster-button--outline force-pilot-teaser__cta"
+          >
             See the AI-SDR pilot
-            <ArrowRight size={15} aria-hidden="true" />
+            <ArrowRight size={15} aria-hidden="true" className="force-pilot-teaser__cta-arrow" />
           </Link>
         </section>
 

@@ -24,6 +24,7 @@ const SELECTORS = [
   ".learn-approach__steps",
   ".client-trust__row",
   // Individual cards and images
+  ".force-pilot-teaser",
   ".duotone",
   ".local-insights-note",
   ".learn-testimonial__eyebrow",
