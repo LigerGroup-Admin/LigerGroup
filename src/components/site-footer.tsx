@@ -28,6 +28,8 @@ type SiteFooterProps = {
   phone?: string;
   legalLine?: React.ReactNode;
   extraLinks?: { label: string; href: string }[];
+  /** The registered company named in the copyright line, e.g. "LigerRemote Limited". */
+  copyrightEntity: string;
 };
 
 export function SiteFooter({
@@ -39,11 +41,12 @@ export function SiteFooter({
   phone,
   legalLine,
   extraLinks,
+  copyrightEntity,
 }: SiteFooterProps) {
   // Brands without their own dedicated Terms/Privacy page link to the
   // shared group-level page instead.
   const resolvedPrivacyHref = privacyHref ?? "/privacy";
-  const resolvedTermsHref = termsHref ?? "/privacy#terms";
+  const resolvedTermsHref = termsHref ?? "/terms";
   const siblingBrands = publicBrands.filter((item) => item.key !== brand);
   const socialLinks = socialLinksByBrand[brand];
 
@@ -111,7 +114,7 @@ export function SiteFooter({
         </div>
       ) : null}
       <div className="site-footer__bottom">
-        <span>© {new Date().getFullYear()} Liger Group</span>
+        <span>© {new Date().getFullYear()} {copyrightEntity}</span>
         <div>
           {extraLinks?.map((item) =>
             item.href.startsWith("http") ? (

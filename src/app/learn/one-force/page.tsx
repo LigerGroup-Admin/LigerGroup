@@ -155,6 +155,9 @@ export default function OneForcePage() {
         statement="Serious capability work begins with a serious business question."
         email="support@ligerlearn.org"
         phone={GROUP_PHONE}
+        privacyHref="/learn/privacy"
+        termsHref="/learn/terms"
+        copyrightEntity="LigerLearn Limited"
       />
     </main>
   );

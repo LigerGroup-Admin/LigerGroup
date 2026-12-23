@@ -192,10 +192,13 @@ export default function GroupHomePage() {
             );
           })}
         </div>
+        <span className="group-bottom__copyright">
+          © {new Date().getFullYear()} LigerRemote Limited
+        </span>
         <div className="group-bottom__links">
           <a href="mailto:hello@theliger.group">hello@theliger.group</a>
           <Link href="/privacy">Privacy</Link>
-          <Link href="/privacy#terms">Terms</Link>
+          <Link href="/terms">Terms</Link>
           <Link href="/admin" className="group-bottom__admin" aria-label="Admin sign-in">
             <Image
               src="/images/group/liger-group-badge-circle.png"

@@ -518,6 +518,7 @@ export default function RemoteHomePage() {
         termsHref="/remote/terms"
         privacyHref="/remote/privacy"
         legalLine="LigerRemote Limited, RC 8936489."
+        copyrightEntity="LigerRemote Limited"
         extraLinks={[
           { label: "Sponsor a cohort", href: "/remote/sponsor" },
           { label: "Hiring? Visit LigerForce", href: siteOrigins.force },

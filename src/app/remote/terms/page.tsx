@@ -83,7 +83,7 @@ export default function RemoteTermsPage() {
       <section className="remote-terms-page__intro">
         <p className="series-label">Legal</p>
         <h1 className="poster-display">Terms &amp; Conditions</h1>
-        <p>Effective date: December 1, 2024 · Last updated: November 1, 2025</p>
+        <p>Effective date: December 1, 2024 · Last updated: 23 December 2026</p>
         <p>
           These Terms and Conditions govern your access to and use of
           LigerRemote&rsquo;s website and Virtual Assistant services. By
@@ -101,7 +101,7 @@ export default function RemoteTermsPage() {
         <section>
           <h2>15. Contact Information</h2>
           <p>
-            Business name: LigerRemote Limited
+            Business name: LigerRemote Limited (RC 8936489)
             <br />
             Address: No. 1, Orefamewo Street, Redworth Terraces, Off Kusenla
             Road, Lagos, Nigeria

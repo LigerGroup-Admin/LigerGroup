@@ -476,6 +476,9 @@ export default function ForceHomePage() {
         statement="LigerForce is a Liger Group business."
         email="hello@ligerforce.com"
         phone={GROUP_PHONE}
+        privacyHref="/force/privacy"
+        termsHref="/force/terms"
+        copyrightEntity="LigerRemote Limited"
       />
     </div>
   );
