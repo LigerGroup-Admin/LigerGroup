@@ -29,15 +29,19 @@ const sections = [
     body: "We do not sell or rent your personal data. Third-party sharing occurs only with payment processors, email platforms, and analytics services when necessary.",
   },
   {
-    heading: "5. User Rights",
+    heading: "5. Data Retention",
+    body: "We keep enquiry and application data for as long as we need it to respond to you — generally no longer than 24 months from your last contact with us, unless an accelerator place or VA engagement begins, in which case we keep relevant records for the duration of that engagement plus a reasonable period afterward for accounting purposes.",
+  },
+  {
+    heading: "6. User Rights",
     body: "Under Nigeria's Data Protection Act 2023 (NDPA) and UK GDPR, you may access, update, delete, or restrict your data. Contact support@ligerremote.com to exercise these rights.",
   },
   {
-    heading: "6. Refund Policy",
+    heading: "7. Refund Policy",
     body: "All payments for VA services, coaching, and training programmes are non-refundable once purchased, except where LigerRemote cancels the service.",
   },
   {
-    heading: "7. Acceptable Use",
+    heading: "8. Acceptable Use",
     body: "Prohibited activities include harassment, fraudulent information submission, malware uploads, and unauthorized account access.",
   },
 ];
@@ -69,7 +73,7 @@ export default function RemotePrivacyPage() {
           </section>
         ))}
         <section>
-          <h2>8. Contact Details</h2>
+          <h2>9. Contact Details</h2>
           <p>
             Email: <a href="mailto:support@ligerremote.com">support@ligerremote.com</a>
             <br />
