@@ -71,8 +71,8 @@ const series = [
     series: "For leaders & organisations",
     description: "Leadership & capability programmes and executive search.",
     imperative: "Raise the standard",
-    heroImage: "/images/learn/boardroom.jpg",
-    heroAlt: "A leadership team celebrating a win together",
+    heroImage: "/images/learn/coronation-group-card.webp",
+    heroAlt: "Obafemi Oshinowo with participants at the Coronation Insurance Agency Sales Leadership Training",
     vars: {
       "--poster-ink": "#2a1730",
       "--poster-accent": "#b98a3c",
