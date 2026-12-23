@@ -198,7 +198,7 @@ export default function AiSdrPilotPage() {
 
         <section className="ai-sdr-pricing" id="pricing">
           <p className="series-label">Investment</p>
-          <h2 className="poster-display">No set-up fees. No long contract.</h2>
+          <h2 className="poster-display">No long contract.</h2>
           <div className="poster-table-wrap">
             <table className="poster-table">
               <thead>
@@ -228,7 +228,7 @@ export default function AiSdrPilotPage() {
             </table>
           </div>
           <p className="ai-sdr-section__lede">
-            There are no set-up fees and no long contract. After the pilot,
+            There is no long contract. After the pilot,
             you can stop with 30 days&rsquo; notice.
           </p>
         </section>
