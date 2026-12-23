@@ -59,7 +59,7 @@ export default function LearnHomePage() {
         <section className="learn-hero poster-sheet" aria-label="LigerLearn">
           <div className="learn-hero__scene learn-hero__scene--zoom">
             <Image
-              src="/images/learn/coronation-group.webp"
+              src="/images/learn/coronation-group-v2.webp"
               alt="Obafemi Oshinowo with participants at the Coronation Insurance Agency Sales Leadership Training"
               fill
               priority
