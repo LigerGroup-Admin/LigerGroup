@@ -16,10 +16,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${group}/`, changeFrequency: "monthly", priority: 1 },
     { url: `${group}/privacy`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${group}/terms`, changeFrequency: "yearly", priority: 0.3 },
 
     { url: `${force}/`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${force}/ai-sdr-pilot`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${force}/requirement`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${force}/terms`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${force}/privacy`, changeFrequency: "yearly", priority: 0.3 },
 
     { url: `${remote}/`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${remote}/sponsor`, changeFrequency: "monthly", priority: 0.6 },
@@ -30,5 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${learn}/leadership-capability`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${learn}/executive-search`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${learn}/one-force`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${learn}/terms`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${learn}/privacy`, changeFrequency: "yearly", priority: 0.3 },
   ];
 }

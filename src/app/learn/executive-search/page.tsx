@@ -66,8 +66,7 @@ export default function ExecutiveSearchPage() {
           <p className="hero-chip">For boards, CEOs and founders</p>
           <h1>Retained Executive Search</h1>
           <p className="learn-hero__intro">
-            Confidential, retained search for senior and critical roles. No
-            fees.
+            Confidential, retained search for senior and critical roles.
           </p>
         </div>
       </section>
@@ -167,6 +166,9 @@ export default function ExecutiveSearchPage() {
         statement="Serious capability work begins with a serious business question."
         email="support@ligerlearn.org"
         phone={GROUP_PHONE}
+        privacyHref="/learn/privacy"
+        termsHref="/learn/terms"
+        copyrightEntity="LigerLearn Limited"
       />
     </main>
   );

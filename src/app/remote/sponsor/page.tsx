@@ -84,6 +84,7 @@ export default function SponsorPage() {
         termsHref="/remote/terms"
         privacyHref="/remote/privacy"
         legalLine="LigerRemote Limited, RC 8936489."
+        copyrightEntity="LigerRemote Limited"
       />
     </main>
   );
