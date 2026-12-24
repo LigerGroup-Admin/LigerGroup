@@ -4,9 +4,24 @@ import { useSearchParams } from "next/navigation";
 import { ArrowRight, AlertCircle, CheckCircle2 } from "lucide-react";
 import { SubmitButton } from "@/components/submit-button";
 
+const SPONSORSHIP_INTERESTS = [
+  "Fund individual places",
+  "Sponsor a full cohort",
+  "CSR or foundation partnership",
+  "Employer talent partnership",
+  "Still exploring",
+] as const;
+
+function resolveSponsorshipInterest(raw: string | null): (typeof SPONSORSHIP_INTERESTS)[number] | "" {
+  if (raw === "individual") return "Fund individual places";
+  if (raw === "cohort") return "Sponsor a full cohort";
+  return "";
+}
+
 export function SponsorForm() {
   const searchParams = useSearchParams();
   const formState = searchParams.get("form") ?? undefined;
+  const preselectedInterest = resolveSponsorshipInterest(searchParams.get("interest"));
 
   if (formState === "submitted") {
     return (
@@ -70,15 +85,18 @@ export function SponsorForm() {
       </div>
       <label>
         What kind of sponsorship are you exploring?
-        <select name="sponsorship_interest" defaultValue="" required>
+        <select
+          key={preselectedInterest}
+          name="sponsorship_interest"
+          defaultValue={preselectedInterest}
+          required
+        >
           <option value="" disabled>
             Select one
           </option>
-          <option>Fund individual places</option>
-          <option>Sponsor a full cohort</option>
-          <option>CSR or foundation partnership</option>
-          <option>Employer talent partnership</option>
-          <option>Still exploring</option>
+          {SPONSORSHIP_INTERESTS.map((interest) => (
+            <option key={interest}>{interest}</option>
+          ))}
         </select>
       </label>
       <label>

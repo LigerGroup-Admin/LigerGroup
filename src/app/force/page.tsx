@@ -28,7 +28,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
   title: "LigerForce | Managed remote talent",
   description:
-    "Vetted remote professionals with structured onboarding, performance support, and one accountable partner. From $1,500/month per seat, no recruitment fees.",
+    "Vetted remote professionals with structured onboarding, performance support, and one accountable partner. From $1,500/month per seat, with recruitment and management included.",
 });
 
 const steps = [
@@ -75,7 +75,7 @@ const vettingSteps = [
 const faqs = [
   {
     q: "What does it cost?",
-    a: "From $1,500/month per full-time seat, structured by role and scope. No recruitment fees.",
+    a: "From $1,500/month per full-time seat, depending on role and scope. One monthly price covers recruitment, onboarding, management and replacement.",
   },
   {
     q: "What time zones do you cover?",
@@ -83,7 +83,7 @@ const faqs = [
   },
   {
     q: "What happens if it isn't working out?",
-    a: "We address performance first. If needed, we replace the team member at no extra cost.",
+    a: "We address performance first. If needed, we replace the team member as part of your monthly seat price.",
   },
 ];
 
@@ -208,8 +208,8 @@ export default function ForceHomePage() {
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <p className="force-hero__intro">
-              From $1,500/month per full-time seat. No recruitment fees.
-              Replacement included.
+              From $1,500/month per full-time seat. One monthly price covers
+              recruitment, management and replacement.
             </p>
           </div>
         </section>

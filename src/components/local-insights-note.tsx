@@ -2,7 +2,7 @@ import Image from "next/image";
 
 /**
  * The Local Insights client testimonial card — shared between /force
- * ("Client note / Local Insights") and /remote ("More from our clients")
+ * ("What clients say") and /remote/sponsor ("Where sponsorship can lead")
  * so both pages render the exact same component rather than duplicated markup.
  */
 export function LocalInsightsNote({ className }: { className?: string }) {
