@@ -242,6 +242,16 @@ a {
     align-items: stretch;
   }
 
+  /* In row layout, flex-basis: 16rem on the paragraph sets a sane min
+     *width*. Once flex-direction switches to column here, the main axis
+     is vertical, so that same basis is reinterpreted as a min *height* —
+     reserving ~256px of empty space the text never needs. Reset it so
+     the paragraph (and therefore the banner) is only as tall as its
+     actual content. */
+  .cookie-consent p {
+    flex: 1 1 auto;
+  }
+
   .cookie-consent__actions {
     justify-content: flex-end;
   }

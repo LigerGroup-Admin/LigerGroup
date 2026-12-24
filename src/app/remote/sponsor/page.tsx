@@ -86,7 +86,7 @@ export default function SponsorPage() {
             >
               <h3>{pkg.title}</h3>
               <p className="remote-sponsor-packages__price">{pkg.price}</p>
-              <p>{pkg.text}</p>
+              <p className="remote-sponsor-packages__text">{pkg.text}</p>
               <ul className="remote-sponsor-packages__list">
                 {pkg.includes.map((item) => (
                   <li key={item}>
