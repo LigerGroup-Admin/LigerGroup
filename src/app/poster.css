@@ -1089,6 +1089,15 @@
     flex-direction: column;
   }
 
+  /* LigerRemote's footer has two extra links (Sponsor a cohort, Hiring?
+     Visit LigerForce) alongside Privacy/Terms/Liger Group, which no
+     longer fit on one line at narrow phone widths. Let the row wrap
+     instead of overflowing sideways. */
+  .site-footer__bottom > div {
+    flex-wrap: wrap;
+    row-gap: 0.6rem;
+  }
+
   .caption-bar {
     align-items: stretch;
     flex-direction: column;

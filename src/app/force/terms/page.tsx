@@ -26,7 +26,7 @@ const sections = [
   },
   {
     heading: "Pricing",
-    body: "Managed seats are priced per role and scope, structured as a monthly fee with no separate recruitment fee. Current pricing is shown on the site and confirmed before any engagement begins.",
+    body: "Managed seats are priced per role and scope, structured as a monthly fee that includes recruitment. Current pricing is shown on the site and confirmed before any engagement begins.",
   },
   {
     heading: "Intellectual property",
