@@ -67,7 +67,7 @@ export const FOUNDER_CREDENTIALS =
   "FCIPD, GPHR, ICF ACC, 20+ years in organisational development, leadership and HR";
 export const FOUNDER_WORDING = `${FOUNDER_NAME}, ${FOUNDER_CREDENTIALS}`;
 export const FOUNDER_LINKEDIN = "https://www.linkedin.com/in/obafemi-oshinowo/";
-export const GROUP_PHONE = "+234 913 878 9185";
+export const GROUP_PHONE = "+234 907 389 2803";
 
 // Each brand's real public domain. A relative link (e.g. href="/force")
 // only stays on-brand when it's already being rendered on that brand's own
