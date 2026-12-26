@@ -51,10 +51,13 @@ export default function ForceTermsPage() {
     <main id="main-content" className="poster-page legal-page">
       <header className="legal-page__header">
         <BrandMark brand="force" href="/force" framed />
-        <Link href="/force">
-          <ArrowLeft size={16} aria-hidden="true" />
-          <span>Back to LigerForce</span>
-        </Link>
+        <div className="legal-page__header-links">
+          <Link href="/force">
+            <ArrowLeft size={16} aria-hidden="true" />
+            <span>Back to LigerForce</span>
+          </Link>
+          <Link href="/force/privacy">Privacy Policy</Link>
+        </div>
       </header>
 
       <section id="terms" className="legal-page__intro">

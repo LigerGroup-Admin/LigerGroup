@@ -1095,7 +1095,13 @@
   border-bottom: 3px solid var(--ink-deep);
 }
 
-.remote-terms-page > header > a:last-child {
+.remote-terms-page__header-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.remote-terms-page__header-links a {
   display: flex;
   align-items: center;
   gap: 0.5rem;

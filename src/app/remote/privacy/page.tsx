@@ -17,31 +17,35 @@ const sections = [
     body: "LigerRemote Limited (RC 8936489) provides the services on this site.",
   },
   {
-    heading: "2. Data Collection",
+    heading: "2. Data Controller",
+    body: "LigerRemote Limited (RC 8936489) is the data controller for personal data collected on this site.",
+  },
+  {
+    heading: "3. Data Collection",
     body: "LigerRemote gathers personal information including names, emails, and billing details, plus automatically collected data like IP addresses and browsing behaviour through cookies and analytics tools.",
   },
   {
-    heading: "3. Data Usage",
+    heading: "4. Data Usage",
     body: "We process information to match clients with Virtual Assistants, deliver services, process payments, communicate updates, and prevent fraud.",
   },
   {
-    heading: "4. Data Sharing",
+    heading: "5. Data Sharing",
     body: "We do not sell or rent your personal data. Third-party sharing occurs only with payment processors, email platforms, and analytics services when necessary.",
   },
   {
-    heading: "5. Data Retention",
+    heading: "6. Data Retention",
     body: "We keep enquiry and application data for as long as we need it to respond to you — generally no longer than 24 months from your last contact with us, unless an accelerator place or VA engagement begins, in which case we keep relevant records for the duration of that engagement plus a reasonable period afterward for accounting purposes.",
   },
   {
-    heading: "6. User Rights",
+    heading: "7. User Rights",
     body: "Under Nigeria's Data Protection Act 2023 (NDPA) and UK GDPR, you may access, update, delete, or restrict your data. Contact support@ligerremote.com to exercise these rights.",
   },
   {
-    heading: "7. Refund Policy",
+    heading: "8. Refund Policy",
     body: "All payments for VA services, coaching, and training programmes are non-refundable once purchased, except where LigerRemote cancels the service.",
   },
   {
-    heading: "8. Acceptable Use",
+    heading: "9. Acceptable Use",
     body: "Prohibited activities include harassment, fraudulent information submission, malware uploads, and unauthorized account access.",
   },
 ];
@@ -51,10 +55,13 @@ export default function RemotePrivacyPage() {
     <main id="main-content" className="remote-terms-page poster-page">
       <header>
         <BrandMark brand="remote" href="/remote" framed />
-        <Link href="/remote">
-          <ArrowLeft size={16} aria-hidden="true" />
-          <span>Back to LigerRemote</span>
-        </Link>
+        <div className="remote-terms-page__header-links">
+          <Link href="/remote">
+            <ArrowLeft size={16} aria-hidden="true" />
+            <span>Back to LigerRemote</span>
+          </Link>
+          <Link href="/remote/terms">Terms &amp; Conditions</Link>
+        </div>
       </header>
       <section className="remote-terms-page__intro">
         <p className="series-label">Legal</p>
@@ -73,7 +80,7 @@ export default function RemotePrivacyPage() {
           </section>
         ))}
         <section>
-          <h2>9. Contact Details</h2>
+          <h2>10. Contact Details</h2>
           <p>
             Email: <a href="mailto:support@ligerremote.com">support@ligerremote.com</a>
             <br />

@@ -18,6 +18,10 @@ const sections = [
     body: "This website is operated by LigerRemote Limited (RC 8936489) on behalf of the Liger Group businesses — LigerLearn, LigerRemote, and LigerForce.",
   },
   {
+    heading: "Data controller",
+    body: "LigerRemote Limited (RC 8936489) is the data controller for personal data collected on this site.",
+  },
+  {
     heading: "What this page covers",
     body: "theliger.group is an introduction to the three Liger Group businesses; it doesn't collect personal data through forms itself. Each business handles its own enquiries, applications, and bookings under its own privacy policy: see LigerLearn's, LigerRemote's, or LigerForce's privacy page for what that business collects, why, and your rights over it.",
   },
@@ -36,10 +40,13 @@ export default function PrivacyPage() {
     <main id="main-content" className="group-page poster-page legal-page">
       <header className="legal-page__header">
         <BrandMark brand="group" href="/" framed />
-        <Link href="/">
-          <ArrowLeft size={16} aria-hidden="true" />
-          <span>Back to Liger Group</span>
-        </Link>
+        <div className="legal-page__header-links">
+          <Link href="/">
+            <ArrowLeft size={16} aria-hidden="true" />
+            <span>Back to Liger Group</span>
+          </Link>
+          <Link href="/terms">Terms &amp; Conditions</Link>
+        </div>
       </header>
 
       <section id="privacy" className="legal-page__intro">

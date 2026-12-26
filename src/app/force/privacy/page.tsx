@@ -17,6 +17,10 @@ const sections = [
     body: "Services under the LigerForce brand are provided by LigerRemote Limited (RC 8936489).",
   },
   {
+    heading: "Data controller",
+    body: "LigerRemote Limited (RC 8936489) is the data controller for personal data collected on this site.",
+  },
+  {
     heading: "What we collect",
     body: "When you book a call or submit a requirement, we collect your name, work email, company, team size, the role or support you need, your preferred timeline and working hours, and anything else you tell us in the form.",
   },
@@ -43,10 +47,13 @@ export default function ForcePrivacyPage() {
     <main id="main-content" className="poster-page legal-page">
       <header className="legal-page__header">
         <BrandMark brand="force" href="/force" framed />
-        <Link href="/force">
-          <ArrowLeft size={16} aria-hidden="true" />
-          <span>Back to LigerForce</span>
-        </Link>
+        <div className="legal-page__header-links">
+          <Link href="/force">
+            <ArrowLeft size={16} aria-hidden="true" />
+            <span>Back to LigerForce</span>
+          </Link>
+          <Link href="/force/terms">Terms &amp; Conditions</Link>
+        </div>
       </header>
 
       <section id="privacy" className="legal-page__intro">

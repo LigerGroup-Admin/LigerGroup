@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
 import { OneForceForm } from "@/components/one-force-form";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { HashNav } from "@/components/hash-nav";
 import { SiteFooter } from "@/components/site-footer";
-import { LIGERLEARN_CALENDLY_URL } from "@/lib/calendly";
 import { pageMetadata } from "@/lib/seo";
 import { GROUP_PHONE } from "@/lib/brands";
 
@@ -48,17 +47,10 @@ export default function OneForcePage() {
           Get the One Force overview
           <ArrowRight size={17} aria-hidden="true" />
         </a>
-        {LIGERLEARN_CALENDLY_URL ? (
-          <a
-            href={LIGERLEARN_CALENDLY_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="text-link one-force-hero__calendly"
-          >
-            Prefer to talk? Book a 30-minute conversation
-            <ExternalLink size={15} aria-hidden="true" />
-          </a>
-        ) : null}
+        <Link href="/learn#conversation" className="text-link one-force-hero__conversation-link">
+          Start a conversation
+          <ArrowRight size={15} aria-hidden="true" />
+        </Link>
       </section>
 
       <section className="one-force-problem">
@@ -137,17 +129,10 @@ export default function OneForcePage() {
           <Suspense fallback={null}>
             <OneForceForm />
           </Suspense>
-          {LIGERLEARN_CALENDLY_URL ? (
-            <a
-              href={LIGERLEARN_CALENDLY_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="text-link one-force-overview__calendly"
-            >
-              Prefer to talk? Book a 30-minute conversation
-              <ExternalLink size={15} aria-hidden="true" />
-            </a>
-          ) : null}
+          <Link href="/learn#conversation" className="text-link one-force-overview__conversation-link">
+            Start a conversation
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
         </div>
       </section>
       <SiteFooter

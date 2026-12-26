@@ -39,10 +39,13 @@ export default function TermsPage() {
     <main id="main-content" className="group-page poster-page legal-page">
       <header className="legal-page__header">
         <BrandMark brand="group" href="/" framed />
-        <Link href="/">
-          <ArrowLeft size={16} aria-hidden="true" />
-          <span>Back to Liger Group</span>
-        </Link>
+        <div className="legal-page__header-links">
+          <Link href="/">
+            <ArrowLeft size={16} aria-hidden="true" />
+            <span>Back to Liger Group</span>
+          </Link>
+          <Link href="/privacy">Privacy Policy</Link>
+        </div>
       </header>
 
       <section id="terms" className="legal-page__intro">
