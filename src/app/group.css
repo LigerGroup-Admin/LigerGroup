@@ -486,7 +486,13 @@
   border-bottom: 3px solid var(--ink-deep);
 }
 
-.legal-page__header > a {
+.legal-page__header-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.legal-page__header-links a {
   display: flex;
   align-items: center;
   gap: 0.5rem;

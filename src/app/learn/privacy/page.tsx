@@ -17,6 +17,10 @@ const sections = [
     body: "LigerLearn Limited (RC 1318814) provides the services on this site.",
   },
   {
+    heading: "Data controller",
+    body: "LigerLearn Limited (RC 1318814) is the data controller for personal data collected on this site.",
+  },
+  {
     heading: "What we collect",
     body: "When you start a conversation or request the One Force overview, we collect your name, work email, organisation, your role, what kind of conversation you're after, a short description of the business problem (or your merger-journey stage), and anything else you tell us in the form.",
   },
@@ -43,10 +47,13 @@ export default function LearnPrivacyPage() {
     <main id="main-content" className="poster-page legal-page">
       <header className="legal-page__header">
         <BrandMark brand="learn" href="/learn" framed />
-        <Link href="/learn">
-          <ArrowLeft size={16} aria-hidden="true" />
-          <span>Back to LigerLearn</span>
-        </Link>
+        <div className="legal-page__header-links">
+          <Link href="/learn">
+            <ArrowLeft size={16} aria-hidden="true" />
+            <span>Back to LigerLearn</span>
+          </Link>
+          <Link href="/learn/terms">Terms &amp; Conditions</Link>
+        </div>
       </header>
 
       <section id="privacy" className="legal-page__intro">

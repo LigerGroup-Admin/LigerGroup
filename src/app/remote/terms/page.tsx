@@ -75,10 +75,13 @@ export default function RemoteTermsPage() {
     <main id="main-content" className="remote-terms-page poster-page">
       <header>
         <BrandMark brand="remote" href="/remote" framed />
-        <Link href="/remote">
-          <ArrowLeft size={16} aria-hidden="true" />
-          <span>Back to LigerRemote</span>
-        </Link>
+        <div className="remote-terms-page__header-links">
+          <Link href="/remote">
+            <ArrowLeft size={16} aria-hidden="true" />
+            <span>Back to LigerRemote</span>
+          </Link>
+          <Link href="/remote/privacy">Privacy Policy</Link>
+        </div>
       </header>
       <section className="remote-terms-page__intro">
         <p className="series-label">Legal</p>

@@ -43,10 +43,13 @@ export default function LearnTermsPage() {
     <main id="main-content" className="poster-page legal-page">
       <header className="legal-page__header">
         <BrandMark brand="learn" href="/learn" framed />
-        <Link href="/learn">
-          <ArrowLeft size={16} aria-hidden="true" />
-          <span>Back to LigerLearn</span>
-        </Link>
+        <div className="legal-page__header-links">
+          <Link href="/learn">
+            <ArrowLeft size={16} aria-hidden="true" />
+            <span>Back to LigerLearn</span>
+          </Link>
+          <Link href="/learn/privacy">Privacy Policy</Link>
+        </div>
       </header>
 
       <section id="terms" className="legal-page__intro">
