@@ -30,7 +30,7 @@ const sections = [
   },
   {
     heading: "Intellectual property",
-    body: "LigerForce owns the content on this site. You may view and use it for your own personal or internal business reference; redistribution or republishing requires written permission.",
+    body: "LigerRemote Limited owns the content on this site. You may view and use it for your own personal or internal business reference; redistribution or republishing requires written permission.",
   },
   {
     heading: "Liability",

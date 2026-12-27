@@ -46,7 +46,7 @@ const sections = [
   },
   {
     heading: "9. Intellectual Property",
-    body: "LigerRemote owns all website content. You may use content only for personal or internal business purposes. Redistribution requires written permission.",
+    body: "LigerRemote Limited owns all website content. You may use content only for personal or internal business purposes. Redistribution requires written permission.",
   },
   {
     heading: "10. Cookies & Data Collection",

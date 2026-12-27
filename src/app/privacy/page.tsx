@@ -31,7 +31,7 @@ const sections = [
   },
   {
     heading: "Your rights",
-    body: "You can ask us to access, correct, or delete any personal data we hold about you. Contact us using the details below.",
+    body: "Under Nigeria's Data Protection Act 2023 (NDPA), you can ask us to access, correct, or delete any personal data we hold about you at any time. Contact us using the details below and we'll action it promptly.",
   },
 ];
 
