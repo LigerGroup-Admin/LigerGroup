@@ -1079,3 +1079,24 @@
     display: none;
   }
 }
+
+/* This header's own nav ("Leadership & Capability", "Executive Search",
+   "Our approach", "Contact") plus its long CTA ("Start a conversation")
+   run wider than the shared .site-header breakpoint (900px) assumes —
+   the last nav link and the CTA button touch from ~950px up to ~1200px.
+   Switch to the mobile menu earlier here so they never crowd. */
+@media (max-width: 1240px) {
+  .learn-page:not(.one-force-page) .site-header {
+    grid-template-columns: 1fr auto;
+    min-height: 4.6rem;
+  }
+
+  .learn-page:not(.one-force-page) .site-header__desktop,
+  .learn-page:not(.one-force-page) .site-header > .site-header__cta {
+    display: none;
+  }
+
+  .learn-page:not(.one-force-page) .site-header__mobile {
+    display: block;
+  }
+}

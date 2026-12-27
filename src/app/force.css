@@ -1164,3 +1164,25 @@
     display: none;
   }
 }
+
+/* This header's own nav ("Why AI SDRs stall", "What we offer", "The
+   60-day pilot", "Investment") plus its long CTA ("Book a 30-minute
+   call") run wider than the shared .site-header breakpoint (900px)
+   assumes — the last nav link and the CTA button touch from ~950px up
+   to ~1100px. Switch to the mobile menu earlier here so they never
+   crowd. */
+@media (max-width: 1240px) {
+  .ai-sdr-page .site-header {
+    grid-template-columns: 1fr auto;
+    min-height: 4.6rem;
+  }
+
+  .ai-sdr-page .site-header__desktop,
+  .ai-sdr-page .site-header > .site-header__cta {
+    display: none;
+  }
+
+  .ai-sdr-page .site-header__mobile {
+    display: block;
+  }
+}
