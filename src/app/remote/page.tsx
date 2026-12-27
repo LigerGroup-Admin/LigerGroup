@@ -33,6 +33,9 @@ export const metadata: Metadata = pageMetadata({
 
 export const APPLY_CTA = "Apply for the next cohort, starting 18 January 2027";
 
+const WHATSAPP_URL =
+  "https://wa.me/2349073892803?text=Hello%20LigerRemote%2C%20I%20have%20a%20question%20about%20the%20next%20cohort.";
+
 const programme = [
   {
     number: "01",
@@ -428,6 +431,15 @@ export default function RemoteHomePage() {
               <span>Takes under 3 minutes</span>
               <span>Your answers stay private</span>
             </div>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="poster-button poster-button--outline remote-apply__whatsapp"
+            >
+              Chat on WhatsApp
+              <MessageCircle size={16} aria-hidden="true" />
+            </a>
           </div>
           <Suspense fallback={null}>
             <RemoteApplyForm />
@@ -507,6 +519,15 @@ export default function RemoteHomePage() {
               </details>
             ))}
           </div>
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="poster-button poster-button--outline remote-faq__whatsapp"
+          >
+            Chat on WhatsApp
+            <MessageCircle size={16} aria-hidden="true" />
+          </a>
         </section>
       </main>
 
