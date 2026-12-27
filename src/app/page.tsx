@@ -171,7 +171,7 @@ export default function GroupHomePage() {
       <footer className="group-bottom">
         <span>Liger Group · One system, three distinct businesses</span>
         <span>Talent · Deployment · Capability</span>
-        <span>{GROUP_PHONE}</span>
+        <a href={`tel:${GROUP_PHONE.replace(/\s+/g, "")}`}>{GROUP_PHONE}</a>
         <div className="group-bottom__social">
           {socialLinksByBrand.group.map((item) => {
             const Icon = socialIcons[item.icon];
